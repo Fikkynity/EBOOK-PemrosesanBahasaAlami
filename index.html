@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Under Maintenance — E-Book Pemrosesan Bahasa Alami</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%2360a5fa'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-2: #111a33;
+      --card: rgba(255, 255, 255, 0.06);
+      --stroke: rgba(255, 255, 255, 0.12);
+      --text: #e8eefc;
+      --muted: #9aa8c7;
+      --accent: #60a5fa;
+      --accent-2: #a78bfa;
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 15% -10%, #1e2b52 0%, transparent 60%),
+                  radial-gradient(900px 500px at 110% 110%, #2a1f4d 0%, transparent 55%),
+                  var(--bg);
+      overflow: hidden;
+    }
+
+    /* Dekorasi latar */
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.5;
+      pointer-events: none;
+      animation: float 14s ease-in-out infinite;
+    }
+    .glow.one {
+      width: 380px; height: 380px;
+      top: -120px; left: -80px;
+      background: var(--accent);
+    }
+    .glow.two {
+      width: 320px; height: 320px;
+      bottom: -140px; right: -60px;
+      background: var(--accent-2);
+      animation-delay: -7s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50%      { transform: translate3d(24px, -28px, 0) scale(1.08); }
+    }
+
+    .card {
+      position: relative;
+      width: min(620px, 100%);
+      padding: clamp(28px, 6vw, 52px);
+      border-radius: 24px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+      animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      margin-bottom: 22px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(96, 165, 250, 0.1);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #c7dbff;
+    }
+
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.6);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.6); }
+      70%  { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+    }
+
+    .icon {
+      width: 76px; height: 76px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(96, 165, 250, 0.22), rgba(167, 139, 250, 0.18));
+      border: 1px solid var(--stroke);
+    }
+    .icon svg { width: 40px; height: 40px; stroke: #bfd6ff; }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 6vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      background: linear-gradient(100deg, #ffffff 20%, #a9c6ff 70%, #c7b3ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      margin: 0 auto 26px;
+      max-width: 46ch;
+      font-size: clamp(0.95rem, 2.6vw, 1.05rem);
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    p strong { color: #cddcf7; font-weight: 600; }
+
+    .bar {
+      height: 6px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 42%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      animation: slide 2.4s ease-in-out infinite;
+    }
+
+    @keyframes slide {
+      0%   { transform: translateX(-105%); }
+      100% { transform: translateX(245%); }
+    }
+
+    .status {
+      margin: 14px 0 0;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: #7f8fb3;
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--stroke);
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: #7f8fb3;
+    }
+
+    .footer strong { color: #b9c8e6; font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow one" aria-hidden="true"></div>
+  <div class="glow two" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="badge"><span class="dot" aria-hidden="true"></span> Sedang Dalam Perbaikan</div>
+
+    <div class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.8 2.8 0 0 1-4-4l9.4-9.4Z" />
+        <path d="M4 20h4" opacity="0.45" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" opacity="0.6" />
+      </svg>
+    </div>
+
+    <h1>Under Maintenance</h1>
+    <p>
+      E-Book <strong>Pemrosesan Bahasa Alami</strong> sedang diperbarui.
+      Kami sedang menyiapkan materi dan tampilan yang lebih baik — silakan kembali lagi nanti.
+    </p>
+
+    <div class="bar" role="progressbar" aria-label="Proses pemeliharaan" aria-valuetext="Sedang berlangsung">
+      <span></span>
+    </div>
+    <p class="status">Pemeliharaan sedang berlangsung…</p>
+
+    <div class="footer">
+      <strong>E-Book Pemrosesan Bahasa Alami</strong><br />
+      Terima kasih atas kesabaran Anda.
+    </div>
+  </main>
+</body>
+</html>
