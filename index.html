@@ -1,228 +1,2111 @@
-<!DOCTYPE html>
-<html lang="id">
+<!doctype html>
+<html lang="id" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex" />
-  <title>Under Maintenance — E-Book Pemrosesan Bahasa Alami</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%2360a5fa'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --bg: #0b1020;
-      --bg-2: #111a33;
-      --card: rgba(255, 255, 255, 0.06);
-      --stroke: rgba(255, 255, 255, 0.12);
-      --text: #e8eefc;
-      --muted: #9aa8c7;
-      --accent: #60a5fa;
-      --accent-2: #a78bfa;
-    }
-
-    *,
-    *::before,
-    *::after { box-sizing: border-box; }
-
-    html, body { height: 100%; }
-
-    body {
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: var(--text);
-      background: radial-gradient(1200px 600px at 15% -10%, #1e2b52 0%, transparent 60%),
-                  radial-gradient(900px 500px at 110% 110%, #2a1f4d 0%, transparent 55%),
-                  var(--bg);
-      overflow: hidden;
-    }
-
-    /* Dekorasi latar */
-    .glow {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.5;
-      pointer-events: none;
-      animation: float 14s ease-in-out infinite;
-    }
-    .glow.one {
-      width: 380px; height: 380px;
-      top: -120px; left: -80px;
-      background: var(--accent);
-    }
-    .glow.two {
-      width: 320px; height: 320px;
-      bottom: -140px; right: -60px;
-      background: var(--accent-2);
-      animation-delay: -7s;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      50%      { transform: translate3d(24px, -28px, 0) scale(1.08); }
-    }
-
-    .card {
-      position: relative;
-      width: min(620px, 100%);
-      padding: clamp(28px, 6vw, 52px);
-      border-radius: 24px;
-      text-align: center;
-      background: var(--card);
-      border: 1px solid var(--stroke);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
-      animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      margin-bottom: 22px;
-      border-radius: 999px;
-      border: 1px solid var(--stroke);
-      background: rgba(96, 165, 250, 0.1);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #c7dbff;
-    }
-
-    .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: #fbbf24;
-      box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.6);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.6); }
-      70%  { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
-    }
-
-    .icon {
-      width: 76px; height: 76px;
-      margin: 0 auto 22px;
-      display: grid;
-      place-items: center;
-      border-radius: 20px;
-      background: linear-gradient(145deg, rgba(96, 165, 250, 0.22), rgba(167, 139, 250, 0.18));
-      border: 1px solid var(--stroke);
-    }
-    .icon svg { width: 40px; height: 40px; stroke: #bfd6ff; }
-
-    h1 {
-      margin: 0 0 14px;
-      font-size: clamp(1.9rem, 6vw, 2.9rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      background: linear-gradient(100deg, #ffffff 20%, #a9c6ff 70%, #c7b3ff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    p {
-      margin: 0 auto 26px;
-      max-width: 46ch;
-      font-size: clamp(0.95rem, 2.6vw, 1.05rem);
-      line-height: 1.65;
-      color: var(--muted);
-    }
-
-    p strong { color: #cddcf7; font-weight: 600; }
-
-    .bar {
-      height: 6px;
-      width: 100%;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .bar > span {
-      display: block;
-      height: 100%;
-      width: 42%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      animation: slide 2.4s ease-in-out infinite;
-    }
-
-    @keyframes slide {
-      0%   { transform: translateX(-105%); }
-      100% { transform: translateX(245%); }
-    }
-
-    .status {
-      margin: 14px 0 0;
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      color: #7f8fb3;
-    }
-
-    .footer {
-      margin-top: 30px;
-      padding-top: 20px;
-      border-top: 1px solid var(--stroke);
-      font-size: 0.78rem;
-      line-height: 1.7;
-      color: #7f8fb3;
-    }
-
-    .footer strong { color: #b9c8e6; font-weight: 600; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dari Kata ke Makna — Ebook NLP · Fikky Firdaus</title>
+<meta name="description" content="Ebook Pemrosesan Bahasa Alami: dari spaCy, word embedding, RNN, LSTM/GRU, Transformer, hingga proyek klasifikasi sentimen ulasan film Oppenheimer.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b23a2f'/%3E%3Cpath d='M16 18h14a6 6 0 0 1 6 6v24H22a6 6 0 0 1-6-6z' fill='%23faf7f0'/%3E%3Cpath d='M48 18H34a6 6 0 0 0-6 6v24h14a6 6 0 0 0 6-6z' fill='%23e8dfcf'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#faf7f0;--paper2:#f2ecdf;--ink:#1c1a17;--muted:#6d6457;--rule:#ddd3c1;
+  --accent:#b23a2f;--accent-soft:#f4ded9;--teal:#1f6f6b;--teal-soft:#dcecea;
+  --gold:#a67c2e;--gold-soft:#f3e9d2;--code-bg:#211f1c;--code-ink:#f1ece1;
+  --shadow:0 1px 2px rgba(28,26,23,.05),0 10px 30px rgba(28,26,23,.06);
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --measure:70ch;--side:304px;
+}
+[data-theme="dark"]{
+  --paper:#151412;--paper2:#1e1c19;--ink:#ece6da;--muted:#a89f90;--rule:#34302a;
+  --accent:#e47a68;--accent-soft:#3a2320;--teal:#74c7c0;--teal-soft:#1d3331;
+  --gold:#d6ae63;--gold-soft:#332a18;--code-bg:#0c0c0b;--code-ink:#e9e3d7;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.75;text-rendering:optimizeLegibility}
+body.font-lg{font-size:1.15rem}body.font-xl{font-size:1.25rem}
+img,svg{max-width:100%}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:100}
+.skip:focus{left:12px;top:12px}
+/* topbar */
+.topbar{position:fixed;inset:0 0 auto 0;height:52px;display:flex;align-items:center;gap:.75rem;padding:0 16px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);z-index:60}
+.topbar .tb-title{font-family:var(--sans);font-size:.82rem;letter-spacing:.02em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .tb-title b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--rule);background:var(--paper);color:var(--ink);width:34px;height:34px;border-radius:8px;display:inline-grid;place-items:center;cursor:pointer;font-family:var(--sans);font-size:.95rem;flex:none}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+.progress{position:fixed;top:52px;left:0;height:2px;background:var(--accent);width:0;z-index:61;transition:width .1s linear}
+.menu-btn{display:none}
+/* shell */
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--rule);background:var(--paper2);padding:26px 20px 30px;z-index:55}
+.brand{display:block;text-decoration:none;color:inherit;margin-bottom:22px}
+.brand .mark{display:flex;align-items:center;gap:10px}
+.brand .mark svg{width:34px;height:34px;flex:none}
+.brand .kicker{font-family:var(--sans);font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.brand strong{display:block;font-size:1.12rem;line-height:1.2;margin-top:2px}
+.brand .by{font-family:var(--sans);font-size:.72rem;color:var(--muted);margin-top:6px}
+.nav{font-family:var(--sans);font-size:.82rem}
+.nav-part{margin:20px 0 6px;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.nav a{display:block;padding:6px 10px 6px 12px;margin:1px 0;border-left:2px solid transparent;color:var(--muted);text-decoration:none;border-radius:0 6px 6px 0;line-height:1.35}
+.nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.nav a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.nav a .n{display:inline-block;width:1.6em;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav a.active .n{color:var(--accent)}
+.side-foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.7rem;color:var(--muted)}
+.side-foot .pct{display:flex;justify-content:space-between;margin-bottom:5px}
+.side-foot .track{height:4px;background:var(--rule);border-radius:99px;overflow:hidden}
+.side-foot .track i{display:block;height:100%;width:0;background:var(--teal)}
+/* main */
+main{min-width:0}
+.wrap{max-width:900px;margin:0 auto;padding:56px 40px 140px}
+/* hero */
+.hero{padding:34px 0 46px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:44px;align-items:center}
+.eyebrow{font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.4rem);line-height:.98;letter-spacing:-.02em;margin:0 0 18px;font-weight:600}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .sub{font-size:1.12rem;line-height:1.6;color:var(--muted);margin:0 0 22px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.chip{font-family:var(--sans);font-size:.68rem;letter-spacing:.04em;border:1px solid var(--rule);background:var(--paper);padding:5px 10px;border-radius:99px;color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;padding:10px 16px;border-radius:9px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.cover-card{background:var(--ink);color:var(--paper);border-radius:6px 14px 14px 6px;padding:26px 22px 22px;box-shadow:var(--shadow);position:relative;transform:rotate(1.4deg);aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between}
+.cover-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--accent);border-radius:6px 0 0 6px}
+.cover-card .cc-top{font-family:var(--sans);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:color-mix(in srgb,var(--paper) 62%,transparent)}
+.cover-card .cc-title{font-size:1.55rem;line-height:1.12;margin:12px 0 0;font-weight:600}
+.cover-card .cc-title em{color:#e9b3a6;font-style:italic}
+.cover-card .cc-bottom{font-family:var(--sans);font-size:.66rem;line-height:1.6;color:color-mix(in srgb,var(--paper) 72%,transparent)}
+.cover-card .cc-bottom b{display:block;color:var(--paper);font-size:.78rem}
+/* part + chapter */
+.part-label{font-family:var(--sans);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+.part-intro{padding:70px 0 30px;border-bottom:1px solid var(--rule);margin-bottom:44px}
+.part-intro h1{font-size:clamp(2.1rem,4.5vw,3.2rem);line-height:1.05;margin:0 0 14px;letter-spacing:-.015em}
+.part-intro p{color:var(--muted);font-size:1.08rem;max-width:60ch;margin:0}
+.chapter{padding:34px 0 20px;border-bottom:1px solid var(--rule);margin-bottom:34px}
+.ch-head{margin-bottom:26px}
+.ch-num{font-family:var(--sans);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.ch-head h2{font-size:clamp(1.85rem,3.8vw,2.65rem);line-height:1.08;letter-spacing:-.015em;margin:.25rem 0 .5rem;font-weight:600}
+.ch-meta{font-family:var(--sans);font-size:.7rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.prose{max-width:var(--measure)}
+.prose p{margin:0 0 1.05em}
+.prose h3{font-size:1.28rem;line-height:1.3;margin:2em 0 .55em;letter-spacing:-.005em}
+.prose h4{font-family:var(--sans);font-size:.9rem;letter-spacing:.02em;margin:1.6em 0 .4em}
+.prose ul,.prose ol{margin:0 0 1.1em;padding-left:1.35em}
+.prose li{margin:.3em 0}
+.prose li::marker{color:var(--accent)}
+.prose strong{font-weight:700}
+.prose em{font-style:italic}
+.prose code{font-family:var(--mono);font-size:.84em;background:var(--paper2);border:1px solid var(--rule);padding:.08em .34em;border-radius:4px;white-space:nowrap}
+.prose blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.1em;border-left:3px solid var(--accent);color:var(--muted);font-style:italic}
+.lead{font-size:1.16rem;line-height:1.7;color:color-mix(in srgb,var(--ink) 86%,var(--muted))}
+.lead::first-letter{float:left;font-size:3.4em;line-height:.82;padding:.06em .1em 0 0;color:var(--accent);font-weight:600}
+.anchor{opacity:0;margin-left:.35em;font-size:.7em;text-decoration:none;color:var(--muted)}
+h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
+/* callouts */
+.callout{margin:1.6em 0;padding:16px 18px 14px;border:1px solid var(--rule);border-left:3px solid var(--teal);background:var(--teal-soft);border-radius:0 8px 8px 0;font-size:.98rem}
+.callout .co-label{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--teal);margin-bottom:5px}
+.callout p:last-child{margin-bottom:0}
+.callout.warn{border-left-color:var(--accent);background:var(--accent-soft)}
+.callout.warn .co-label{color:var(--accent)}
+.callout.note{border-left-color:var(--gold);background:var(--gold-soft)}
+.callout.note .co-label{color:var(--gold)}
+.callout.def{border-left-color:var(--ink);background:var(--paper2)}
+.callout.def .co-label{color:var(--ink)}
+/* tables */
+.table-wrap{margin:1.5em 0;overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.8rem;line-height:1.45}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.7rem;color:var(--muted);padding:10px 12px 0}
+th,td{padding:8px 11px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{background:var(--paper2);font-weight:600;font-size:.72rem;letter-spacing:.02em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:color-mix(in srgb,var(--teal) 5%,transparent)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl-note{font-family:var(--sans);font-size:.7rem;color:var(--muted);margin:-.6em 0 1.6em}
+/* code */
+.codeblock{margin:1.6em 0;border-radius:9px;overflow:hidden;border:1px solid #34302a;background:var(--code-bg);box-shadow:var(--shadow)}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#2b2824;color:#cfc7b8;font-family:var(--sans);font-size:.68rem;letter-spacing:.04em}
+.code-head .dots{display:flex;gap:5px}
+.code-head .dots i{width:8px;height:8px;border-radius:50%;background:#5a544a;display:block}
+.copy{border:1px solid #4a443b;background:transparent;color:#cfc7b8;font-family:var(--sans);font-size:.66rem;padding:3px 8px;border-radius:5px;cursor:pointer}
+.copy:hover{border-color:var(--teal);color:var(--teal)}
+pre{margin:0;padding:15px 16px;overflow-x:auto;font-family:var(--mono);font-size:.79rem;line-height:1.65;color:var(--code-ink)}
+pre code{background:none;border:0;padding:0;font-size:inherit;white-space:pre}
+/* metrics + bars */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:1.6em 0}
+.metric{border:1px solid var(--rule);border-radius:9px;padding:14px 15px;background:var(--paper)}
+.metric .v{font-family:var(--sans);font-size:1.65rem;font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--accent)}
+.metric .k{font-family:var(--sans);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.bars{margin:1.6em 0;font-family:var(--sans);font-size:.74rem}
+.bar-row{display:grid;grid-template-columns:132px 1fr 52px;gap:10px;align-items:center;margin:7px 0}
+.bar-label{color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{height:13px;background:var(--paper2);border-radius:99px;overflow:hidden;border:1px solid var(--rule)}
+.bar-fill{display:block;height:100%;width:var(--v);background:var(--teal);border-radius:99px}
+.bar-fill.acc{background:var(--accent)}
+.bar-val{font-variant-numeric:tabular-nums;color:var(--ink)}
+/* steps */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:1.6em 0}
+ol.steps li{position:relative;counter-increment:s;padding:0 0 1.1em 2.6em;margin:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:.1em;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:.72rem;font-weight:700;display:grid;place-items:center}
+ol.steps li:not(:last-child)::after{content:"";position:absolute;left:.85em;top:1.9em;bottom:.1em;width:1px;background:var(--rule)}
+ol.steps b{display:block}
+/* toc cards */
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1.6em 0}
+.toc-card{border:1px solid var(--rule);border-radius:10px;padding:16px 16px 14px;background:var(--paper);text-decoration:none;color:inherit;display:block}
+.toc-card:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.toc-card .t{font-family:var(--sans);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.toc-card h4{font-family:var(--serif);font-size:1.02rem;margin:5px 0 4px;line-height:1.3}
+.toc-card p{font-family:var(--sans);font-size:.72rem;color:var(--muted);margin:0;line-height:1.5}
+/* glossary */
+.glossary{display:grid;grid-template-columns:1fr;gap:0;margin:1.4em 0}
+.glossary dt{font-family:var(--sans);font-weight:700;font-size:.82rem;margin-top:1em;color:var(--accent)}
+.glossary dd{margin:.15em 0 0;font-size:.95rem;color:color-mix(in srgb,var(--ink) 88%,var(--muted))}
+/* footer */
+.site-foot{border-top:1px solid var(--rule);padding:28px 0 10px;font-family:var(--sans);font-size:.72rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+/* search */
+.search{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 45%,transparent);z-index:90;display:none;padding:12vh 16px 16px}
+.search.open{display:block}
+.search-box{max-width:620px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden}
+.search-box input{width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);font-family:var(--sans);font-size:1rem;padding:15px 16px;outline:none}
+.search-results{max-height:56vh;overflow:auto}
+.search-results a{display:block;padding:11px 16px;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit}
+.search-results a:hover,.search-results a:focus{background:var(--paper2)}
+.search-results .sr-part{font-family:var(--sans);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.search-results .sr-title{font-size:.95rem;line-height:1.3;margin:2px 0}
+.search-results .sr-snip{font-family:var(--sans);font-size:.7rem;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.search-empty{padding:18px 16px;font-family:var(--sans);font-size:.8rem;color:var(--muted)}
+kbd{font-family:var(--mono);font-size:.72em;border:1px solid var(--rule);border-bottom-width:2px;padding:1px 5px;border-radius:4px;background:var(--paper2)}
+/* responsive */
+@media(max-width:1040px){:root{--side:272px}.wrap{padding:44px 28px 120px}.hero-grid{grid-template-columns:1fr}.cover-card{display:none}}
+@media(max-width:860px){
+  .shell{display:block}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(84vw,320px);transform:translateX(-102%);transition:transform .25s ease;box-shadow:0 0 40px rgba(0,0,0,.2)}
+  .sidebar.open{transform:none}
+  .menu-btn{display:inline-grid}
+  .wrap{padding:34px 20px 100px}
+  .topbar{height:50px}.progress{top:50px}
+  html{scroll-padding-top:70px}
+  .hero{padding-top:16px}
+  .bar-row{grid-template-columns:104px 1fr 46px}
+  .prose{max-width:none}
+}
+@media(max-width:520px){
+  .hero h1{font-size:2.5rem}
+  .chips{gap:6px}.chip{font-size:.62rem}
+  .metrics{grid-template-columns:1fr 1fr}
+  table{font-size:.74rem}th,td{padding:7px 8px}
+  .lead{font-size:1.06rem}
+}
+/* print */
+@media print{
+  .sidebar,.topbar,.progress,.search,.hero-actions,.copy,.site-foot{display:none!important}
+  .shell{display:block}.wrap{max-width:none;padding:0}
+  body{font-size:11pt;background:#fff;color:#000}
+  .chapter{border-bottom:0;page-break-before:always}
+  .chapter:first-of-type{page-break-before:auto}
+  a{color:#000;text-decoration:none}
+  .callout,.table-wrap,.codeblock{break-inside:avoid}
+  pre{white-space:pre-wrap;word-break:break-word}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-  <div class="glow one" aria-hidden="true"></div>
-  <div class="glow two" aria-hidden="true"></div>
+<a class="skip" href="#konten">Langsung ke isi</a>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Buka daftar isi" aria-expanded="false">☰</button>
+  <div class="tb-title"><b>Dari Kata ke Makna</b> · <span id="tbNow">Ebook NLP</span></div>
+  <button class="iconbtn" id="searchBtn" aria-label="Cari di ebook">⌕</button>
+  <button class="iconbtn" id="fontBtn" aria-label="Ubah ukuran huruf">Aa</button>
+  <button class="iconbtn" id="themeBtn" aria-label="Ubah tema terang/gelap">◐</button>
+  <button class="iconbtn" id="printBtn" aria-label="Cetak atau simpan PDF">⎙</button>
+</header>
+<div class="progress" id="progress"></div>
 
-  <main class="card">
-    <div class="badge"><span class="dot" aria-hidden="true"></span> Sedang Dalam Perbaikan</div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="Daftar isi">
+  <a class="brand" href="#atas">
+    <div class="mark">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#b23a2f"/><path d="M16 18h14a6 6 0 0 1 6 6v24H22a6 6 0 0 1-6-6z" fill="#faf7f0"/><path d="M48 18H34a6 6 0 0 0-6 6v24h14a6 6 0 0 0 6-6z" fill="#e8dfcf"/></svg>
+      <div><span class="kicker">Ebook NLP</span><strong>Dari Kata ke Makna</strong></div>
+    </div>
+    <div class="by">Fikky Firdaus · 01087230001</div>
+  </a>
+  <nav class="nav" id="nav">
+    <div class="nav-part">Depan</div>
+    <a href="#atas"><span class="n">·</span>Sampul</a>
+    <a href="#pengantar"><span class="n">·</span>Kata Pengantar</a>
+    <a href="#daftar-isi"><span class="n">·</span>Daftar Isi</a>
+    <div class="nav-part">Bagian I · Fondasi (UTS)</div>
+    <a href="#ch-1"><span class="n">1</span>Pengenalan NLP</a>
+    <a href="#ch-2"><span class="n">2</span>Neural Network dan Bahasa</a>
+    <a href="#ch-3"><span class="n">3</span>Recurrent Layers</a>
+    <a href="#ch-4"><span class="n">4</span>Dari RNN Manual ke PyTorch</a>
+    <a href="#ch-5"><span class="n">5</span>LSTM dan GRU</a>
+    <a href="#ch-6"><span class="n">6</span>Pengantar Transformer</a>
+    <a href="#ch-7"><span class="n">7</span>Anatomi dan Perhitungan Transformer</a>
+    <a href="#ch-8"><span class="n">8</span>Klasifikasi Teks dengan Transformer</a>
+    <div class="nav-part">Bagian II · Pendalaman</div>
+    <a href="#ch-9"><span class="n">9</span>Melengkapi Cara Membaca Teks</a>
+    <a href="#ch-10"><span class="n">10</span>Kapan Model Benar-Benar Belajar?</a>
+    <a href="#ch-11"><span class="n">11</span>Membaca Transformer dengan Tangan</a>
+    <a href="#ch-12"><span class="n">12</span>Evaluasi yang Jujur</a>
+    <a href="#ch-13"><span class="n">13</span>Refleksi: dari Modul ke Proyek</a>
+    <div class="nav-part">Bagian III · Proyek Akhir (UAS)</div>
+    <a href="#ch-14"><span class="n">14</span>Ringkasan Masalah</a>
+    <a href="#ch-15"><span class="n">15</span>Data dan EDA</a>
+    <a href="#ch-16"><span class="n">16</span>Metodologi</a>
+    <a href="#ch-17"><span class="n">17</span>Hasil dan Evaluasi</a>
+    <a href="#ch-18"><span class="n">18</span>Analisis Kesalahan</a>
+    <a href="#ch-19"><span class="n">19</span>Kesimpulan dan Keterbatasan</a>
+    <a href="#ch-20"><span class="n">20</span>Kontribusi dan Reprodusibilitas</a>
+    <div class="nav-part">Belakang</div>
+    <a href="#glosarium"><span class="n">·</span>Glosarium</a>
+    <a href="#pustaka"><span class="n">·</span>Daftar Pustaka</a>
+    <a href="#lampiran"><span class="n">·</span>Lampiran: Tanya Jawab</a>
+  </nav>
+  <div class="side-foot">
+    <div class="pct"><span>Progres baca</span><span id="pctText">0%</span></div>
+    <div class="track"><i id="pctBar"></i></div>
+    <p style="margin:10px 0 0">Desember 2026 · Edisi 1.0</p>
+  </div>
+</aside>
 
-    <div class="icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.8 2.8 0 0 1-4-4l9.4-9.4Z" />
-        <path d="M4 20h4" opacity="0.45" />
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" opacity="0.6" />
-      </svg>
+<main id="konten">
+<div class="wrap">
+
+<section class="hero" id="atas">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">Ebook · Pemrosesan Bahasa Alami</p>
+      <h1>Dari Kata<br>ke <em>Makna</em></h1>
+      <p class="sub">Perjalanan memahami bagaimana komputer belajar membaca: dari tokenisasi dan word embedding, RNN dan Transformer, sampai proyek klasifikasi sentimen ulasan film <em>Oppenheimer</em>.</p>
+      <div class="chips">
+        <span class="chip">3 bagian</span><span class="chip">20 bab</span>
+        <span class="chip">2 proyek</span><span class="chip">glosarium</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn" href="#pengantar">Mulai membaca</a>
+        <a class="btn ghost" href="#daftar-isi">Daftar isi</a>
+        <button class="btn ghost" id="heroPrint">Simpan PDF</button>
+      </div>
+    </div>
+    <div class="cover-card" aria-hidden="true">
+      <div class="cc-top">Natural Language Processing</div>
+      <div>
+        <div class="cc-title">Dari Kata<br>ke <em>Makna</em></div>
+      </div>
+      <div class="cc-bottom"><b>Fikky Firdaus</b>01087230001 · AKK1935<br>Ganjil 2026</div>
+    </div>
+  </div>
+</section>
+
+<section id="pengantar" data-part="Depan">
+  <div class="ch-head"><div class="ch-num">Kata Pengantar</div><h2>Kenapa ebook ini ditulis</h2></div>
+  <div class="prose">
+    <p class="lead">Ebook ini lahir dari satu kebiasaan sederhana: menebak dulu, baru menjalankan kode. Setiap kali sebuah eksperimen NLP dijalankan, saya menuliskan dugaan saya lebih dulu. Kadang dugaan itu benar. Sering juga meleset, dan justru dari situlah saya paling banyak belajar.</p>
+    <p>Isi ebook ini berasal dari catatan kuliah, notebook eksperimen, dan proyek akhir kelompok. Bagian I merangkum materi yang sudah dipelajari sampai UTS: pengenalan NLP, word embedding, layer recurrent, PyTorch, LSTM/GRU, dan Transformer. Bagian II melengkapi hal-hal yang belum sempat dibahas, terutama cara membaca hasil eksperimen secara kritis. Bagian III menutup dengan proyek akhir: klasifikasi sentimen ulasan film <em>Oppenheimer</em>.</p>
+    <h3>Tiga cara membaca</h3>
+    <div class="toc-grid">
+      <div class="toc-card"><div class="t">Pemula</div><h4>Ikuti urutan bab</h4><p>Mulai dari Bab 1. Setiap bab dibangun di atas bab sebelumnya, jadi urutan ini paling aman.</p></div>
+      <div class="toc-card"><div class="t">Menghadapi ujian</div><h4>Lompat ke inti</h4><p>Baca ringkasan tiap bab, tabel hasil, dan Lampiran Tanya Jawab. Glosarium membantu istilah teknis.</p></div>
+      <div class="toc-card"><div class="t">Praktik</div><h4>Fokus proyek</h4><p>Langsung ke Bagian III untuk melihat alur data, eksperimen, evaluasi, dan analisis kesalahan.</p></div>
+    </div>
+    <h3>Catatan kejujuran</h3>
+    <p>Ebook yang baik bukan ebook yang semua tebakannya benar. Karena itu, beberapa bagian menampilkan hasil yang <strong>bertentangan dengan dugaan awal</strong>, misalnya ketika LSTM justru lebih lambat konvergen daripada RNN, atau ketika model siap pakai mengalahkan model yang dilatih ulang. Hasil seperti ini tetap dilaporkan apa adanya, beserta keterbatasannya.</p>
+    <h3>Konvensi</h3>
+    <ul>
+      <li><strong>Kotak hijau</strong> berisi inti pelajaran atau kesimpulan.</li>
+      <li><strong>Kotak merah</strong> berisi peringatan, jebakan, atau hasil yang mengejutkan.</li>
+      <li><strong>Kotak kuning</strong> berisi catatan metodologis atau sumber.</li>
+      <li>Angka desimal memakai koma, mengikuti kebiasaan bahasa Indonesia. Pada tabel teknis, titik tetap dipakai bila mengikuti keluaran program.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="daftar-isi" data-part="Depan">
+  <div class="ch-head"><div class="ch-num">Daftar Isi</div><h2>Peta perjalanan</h2></div>
+  <div class="prose">
+    <p>Ebook ini dibagi menjadi tiga bagian yang saling menyambung. Bagian I membangun fondasi, Bagian II melatih cara berpikir kritis, dan Bagian III menerapkannya pada proyek nyata.</p>
+    <div class="toc-grid">
+      <a class="toc-card" href="#ch-1"><div class="t">Bagian I · Bab 1–8</div><h4>Fondasi</h4><p>Tokenisasi, embedding, RNN, PyTorch, LSTM/GRU, attention, anatomi Transformer, dan fine-tuning.</p></a>
+      <a class="toc-card" href="#ch-9"><div class="t">Bagian II · Bab 9–13</div><h4>Pendalaman</h4><p>Dependency parsing, QA tanpa jawaban, variasi epoch, hitungan Transformer manual, evaluasi jujur, refleksi.</p></a>
+      <a class="toc-card" href="#ch-14"><div class="t">Bagian III · Bab 14–20</div><h4>Proyek Akhir</h4><p>Klasifikasi sentimen <em>Oppenheimer</em>: data, metode, hasil, McNemar, analisis kesalahan, kontribusi.</p></a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>Ringkasan bab</caption>
+        <thead><tr><th>Bab</th><th>Judul</th><th>Pertanyaan yang dijawab</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Pengenalan NLP</td><td>Bagaimana teks diolah dan mengapa model siap pakai bisa salah?</td></tr>
+          <tr><td class="num">2</td><td>Neural Network dan Bahasa</td><td>Bagaimana kata menjadi vektor dan mengapa analogi bisa gagal?</td></tr>
+          <tr><td class="num">3</td><td>Recurrent Layers</td><td>Mengapa rata-rata embedding kehilangan urutan?</td></tr>
+          <tr><td class="num">4</td><td>Dari RNN Manual ke PyTorch</td><td>Apa yang sebenarnya dilakukan <code>backward()</code> dan <code>step()</code>?</td></tr>
+          <tr><td class="num">5</td><td>LSTM dan GRU</td><td>Apakah model yang lebih rumit selalu lebih baik?</td></tr>
+          <tr><td class="num">6</td><td>Pengantar Transformer</td><td>Bagaimana attention mengalahkan leher botol seq2seq?</td></tr>
+          <tr><td class="num">7</td><td>Anatomi Transformer</td><td>Apa isi satu blok encoder, langkah demi langkah?</td></tr>
+          <tr><td class="num">8</td><td>Klasifikasi Teks</td><td>Bagaimana fine-tuning bekerja dan apa yang salah dibaca dari akurasi?</td></tr>
+          <tr><td class="num">9</td><td>Melengkapi Cara Membaca Teks</td><td>Apa yang belum terlihat dari tokenisasi dan POS biasa?</td></tr>
+          <tr><td class="num">10</td><td>Kapan Model Benar-Benar Belajar?</td><td>Kapan akurasi 100% hanya berarti datasetnya terlalu mudah?</td></tr>
+          <tr><td class="num">11</td><td>Membaca Transformer dengan Tangan</td><td>Bisakah Q, K, V dan mask dihitung manual?</td></tr>
+          <tr><td class="num">12</td><td>Evaluasi yang Jujur</td><td>Bagaimana menghindari kesimpulan yang terlalu percaya diri?</td></tr>
+          <tr><td class="num">13</td><td>Refleksi</td><td>Apa benang merah dari seluruh materi?</td></tr>
+          <tr><td class="num">14</td><td>Ringkasan Masalah</td><td>Apa yang ingin dijawab proyek akhir?</td></tr>
+          <tr><td class="num">15</td><td>Data dan EDA</td><td>Seperti apa data dan apa risikonya?</td></tr>
+          <tr><td class="num">16</td><td>Metodologi</td><td>Bagaimana eksperimen dirancang agar adil?</td></tr>
+          <tr><td class="num">17</td><td>Hasil dan Evaluasi</td><td>Model mana yang menang dan seberapa yakin?</td></tr>
+          <tr><td class="num">18</td><td>Analisis Kesalahan</td><td>Mengapa model salah dengan sangat yakin?</td></tr>
+          <tr><td class="num">19</td><td>Kesimpulan</td><td>Apa jawaban, batas, dan implikasi etisnya?</td></tr>
+          <tr><td class="num">20</td><td>Kontribusi</td><td>Siapa mengerjakan apa dan bagaimana mengulanginya?</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="bagian-1" data-part="Bagian I">
+  <div class="part-intro">
+    <p class="part-label">Bagian I · Fondasi</p>
+    <h1>Bagaimana komputer belajar membaca</h1>
+    <p>Sebelum bisa menilai sentimen atau menjawab pertanyaan, komputer harus mengubah teks menjadi angka, menjaga urutan, dan memahami konteks. Delapan bab pertama menelusuri perjalanan itu: dari tokenisasi sederhana sampai <em>fine-tuning</em> Transformer.</p>
+  </div>
+</section>
+
+<section class="chapter" id="ch-1" data-part="Bagian I">
+  <div class="ch-head">
+    <div class="ch-num">Bab 1</div>
+    <h2 id="ch1">Pengenalan NLP: dari teks ke angka</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Materi 1</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Komputer tidak membaca huruf. Ia membaca angka. Seluruh bidang NLP pada dasarnya adalah seni menerjemahkan bahasa manusia menjadi deretan angka yang bisa dihitung, tanpa kehilangan terlalu banyak makna.</p>
+
+    <h3 id="ch1-1">1.1 Empat lapis pengolahan</h3>
+    <p>Sebuah sistem NLP biasanya melewati empat lapis. Lapis pertama memecah teks, lapis kedua mengubah potongan menjadi vektor, lapis ketiga memproses vektor dengan model, dan lapis keempat mengubah keluaran model menjadi keputusan yang bisa dibaca manusia.</p>
+    <ol class="steps">
+      <li><b>Tokenisasi</b>Memecah kalimat menjadi token: kata, subkata, atau tanda baca.</li>
+      <li><b>Representasi</b>Mengubah token menjadi angka: one-hot, TF-IDF, atau embedding.</li>
+      <li><b>Pemodelan</b>Memproses urutan angka: RNN, LSTM, atau Transformer.</li>
+      <li><b>Keputusan</b>Mengubah skor menjadi label, ringkasan, atau jawaban.</li>
+    </ol>
+    <div class="callout def"><span class="co-label">Definisi</span><p><strong>Token</strong> adalah satuan teks yang diproses model. Satu kata bisa menjadi beberapa token. <strong>Embedding</strong> adalah vektor padat yang mewakili token, dipelajari dari data, bukan ditulis manusia.</p></div>
+
+    <h3 id="ch1-2">1.2 spaCy: aturan versus pembelajaran</h3>
+    <p>Eksperimen pertama sengaja dibuat “salah”: model bahasa Inggris <code>en_core_web_sm</code> dijalankan pada paragraf bahasa Indonesia. Tujuannya bukan mendapat hasil terbaik, tetapi melihat bagian mana yang rusak dan mengapa.</p>
+    <blockquote>“Pada 17 Agustus 2025, Pemerintah Kota Bandung membuka taman baru di Jalan Asia Afrika. Wali Kota Farhan mengatakan proyek senilai Rp12 miliar itu akan menambah ruang hijau bagi warga.”</blockquote>
+    <div class="table-wrap">
+      <table>
+        <caption>Entitas yang dikenali model Inggris pada teks Indonesia</caption>
+        <thead><tr><th>Frasa</th><th>Label model</th><th>Seharusnya</th></tr></thead>
+        <tbody>
+          <tr><td>Pada 17 Agustus 2025</td><td>ORG (organisasi)</td><td>DATE (tanggal)</td></tr>
+          <tr><td>Pemerintah Kota Bandung</td><td>PERSON (orang)</td><td>ORG</td></tr>
+          <tr><td>Jalan Asia Afrika</td><td>LOC (lokasi)</td><td>LOC — kebetulan benar</td></tr>
+          <tr><td>Wali Kota Farhan</td><td>PERSON</td><td>PERSON — benar</td></tr>
+          <tr><td>akan</td><td>ORG</td><td>bukan entitas</td></tr>
+          <tr><td>ruang hijau bagi warga</td><td>PERSON</td><td>bukan entitas</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Tokenisasi tetap rapi karena ia bekerja dengan aturan umum: pisahkan pada spasi dan tanda baca. Sebaliknya, lemma, POS, dan NER gagal karena ketiganya <strong>dipelajari dari korpus bahasa Inggris</strong>. Model tidak mengenal awalan <code>me-</code>, <code>ber-</code>, atau pola nama tempat Indonesia. Kata asing lalu ditebak sebagai nama diri, dan kesalahan itu menular ke kata berikutnya.</p>
+    <p>Pada replikasi dengan paragraf lain, 32 dari 41 token dilabeli PROPN (nama diri) dan tidak ada satu pun yang dikenali sebagai VERB. Ini bukan bug acak; ini konsekuensi langsung dari ketidakcocokan bahasa data latih dan data uji.</p>
+    <div class="callout warn"><span class="co-label">Peringatan</span><p>Program yang berjalan tanpa <em>error</em> belum tentu benar. Tokenisasi bisa sempurna sementara POS dan NER salah total. Selalu periksa keluaran, bukan hanya status “selesai”.</p></div>
+
+    <h3 id="ch1-3">1.3 Pipeline Transformer siap pakai</h3>
+    <p>Hugging Face menyediakan <code>pipeline</code>, cara singkat memakai model yang sudah dilatih. Tiga tugas yang dicoba: klasifikasi sentimen, ringkasan, dan tanya jawab ekstraktif.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tugas</th><th>Masukan</th><th>Keluaran</th><th>Batas utama</th></tr></thead>
+        <tbody>
+          <tr><td>Text classification</td><td>Satu teks</td><td>Label dan skor</td><td>Hanya label yang dikenal model</td></tr>
+          <tr><td>Summarization</td><td>Teks panjang</td><td>Ringkasan</td><td>Bisa menyalin kalimat, bukan benar-benar meringkas</td></tr>
+          <tr><td>Question answering</td><td>Pertanyaan + konteks</td><td>Potongan teks</td><td>Selalu menjawab, walau jawaban tidak ada</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Pada percobaan QA, tiga jenis pertanyaan diuji: yang jawabannya jelas, yang ambigu, dan yang jawabannya tidak ada di teks. Hasilnya menunjukkan pola yang konsisten.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Ilustrasi perilaku QA ekstraktif (replikasi dengan teks keluhan produk)</caption>
+        <thead><tr><th>Jenis</th><th>Pertanyaan</th><th>Jawaban model</th><th>Skor</th><th>Benar?</th></tr></thead>
+        <tbody>
+          <tr><td>Jelas</td><td>Di mana laptop dibeli?</td><td>“TechMart in Jakarta”</td><td class="num">0,601</td><td>Ya</td></tr>
+          <tr><td>Ambigu</td><td>Apa yang salah dengan laptop?</td><td>“The screen is bright”</td><td class="num">0,330</td><td>Tidak</td></tr>
+          <tr><td>Tidak ada</td><td>Berapa harganya?</td><td>“three hours”</td><td class="num">0,439</td><td>Tidak</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>QA jenis ini bersifat <strong>ekstraktif</strong>: model hanya memilih rentang kata dari konteks, tidak menyusun jawaban baru. Model juga tidak bisa menolak. Bahkan opsi <code>handle_impossible_answer</code> tidak banyak menolong bila model dasarnya dilatih pada SQuAD 1.1, dataset yang setiap pertanyaannya selalu punya jawaban.</p>
+    <p>Yang paling penting: skor bukan tingkat kebenaran. Jawaban “three hours” mendapat skor 0,439, lebih tinggi daripada jawaban salah pada pertanyaan ambigu. Skor hanya mengukur keyakinan model, bukan kesesuaian dengan dunia.</p>
+
+    <h3 id="ch1-4">1.4 Pelajaran Bab 1</h3>
+    <div class="callout"><span class="co-label">Inti</span><p>Model siap pakai mempercepat eksperimen, tetapi tidak menghapus tanggung jawab. Tiga hal harus selalu diperiksa: <strong>bahasa data latih</strong>, <strong>jenis tugas</strong>, dan <strong>batas keluaran</strong>. Tokenisasi bisa lintas bahasa; POS, NER, dan QA tidak otomatis bisa.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-2" data-part="Bagian I">
+  <div class="ch-head">
+    <div class="ch-num">Bab 2</div>
+    <h2 id="ch2">Neural Network dan Bahasa: kata sebagai vektor</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Materi 2</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Bagaimana cara memberi tahu komputer bahwa “terrible” dan “horrible” mirip, sementara “terrible” dan “wonderful” tidak? Jawabannya bukan kamus, melainkan posisi kata di ruang vektor yang dipelajari dari jutaan kalimat.</p>
+
+    <h3 id="ch2-1">2.1 Dari one-hot ke bag of words</h3>
+    <p>Cara paling naif adalah memberi nomor setiap kata. Satu kata menjadi vektor <em>one-hot</em>: semua nol, satu angka satu di posisi kata itu. Satu dokumen lalu menjadi jumlah vektor one-hot semua katanya — inilah <strong>Bag of Words</strong> (BoW).</p>
+    <p>Pada korpus IMDB yang dipakai, kosakata berisi sekitar <strong>74.074 kata</strong>. Artinya satu ulasan menjadi vektor sepanjang 74 ribu angka yang hanya mencatat kata apa saja yang muncul. Urutan hilang, dan hampir semua angkanya nol.</p>
+    <div class="callout def"><span class="co-label">Definisi</span><p><strong>Bag of Words</strong> merepresentasikan dokumen sebagai hitungan kemunculan kata, tanpa urutan. <strong>Word embedding</strong> merepresentasikan setiap kata sebagai vektor pendek yang dipelajari, sehingga kata dengan konteks mirip punya vektor berdekatan.</p></div>
+
+    <h3 id="ch2-2">2.2 Embedding: baris matriks yang dipelajari</h3>
+    <p>Mengalikan vektor BoW dengan matriks bobot sama saja dengan mengambil baris-baris matriks untuk kata yang muncul lalu menjumlahkannya. Jadi setiap kata sebenarnya diwakili satu baris matriks: vektor pendek 50 angka. Nilainya tidak ditulis manusia; ia diperbarui oleh <em>loss function</em> selama pelatihan.</p>
+    <p>Eksperimen pada ebook UTS melatih embedding dari 25.000 ulasan IMDB dengan <em>hidden size</em> 50, jendela konteks 2, dan 5 sampel negatif. Pelatihannya bukan untuk klasifikasi sentimen, melainkan untuk <strong>mengisi kata yang hilang</strong> dari kata-kata di sekitarnya.</p>
+
+    <h3 id="ch2-3">2.3 Fungsi loss menentukan jenis kemiripan</h3>
+    <p>Ini poin yang sering terlewat. Embedding tidak “tahu” arti kata. Ia hanya belajar dari tugas yang diberikan.</p>
+    <ul>
+      <li>Jika dilatih menebak <strong>sentimen</strong>, kata positif dan negatif akan berjauhan, tetapi kata yang sering muncul bersama belum tentu dekat.</li>
+      <li>Jika dilatih <strong>mengisi titik-titik</strong>, kata yang bisa saling menggantikan di kalimat yang sama akan berdekatan. “terrible” menjadi dekat dengan “horrible”.</li>
+    </ul>
+    <p>Agar pelatihan efisien, dipakai <strong>negative sampling</strong>: kata yang benar diberi label 1, beberapa kata acak diberi label 0. Model belajar membedakan pasangan yang cocok dari pasangan yang tidak cocok, tanpa menghitung seluruh kosakata setiap langkah.</p>
+
+    <h3 id="ch2-4">2.4 Uji analogi kata</h3>
+    <p>Setelah dilatih, hubungan antarkata bisa muncul sebagai arah. Contoh klasiknya <code>king − man + woman ≈ queen</code>. Pada replikasi dengan korpus film, hasilnya campur aduk — dan justru itu menarik.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Hasil analogi pada embedding korpus ulasan film</caption>
+        <thead><tr><th>Analogi</th><th>Target</th><th>Peringkat target</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>actor − man + woman</td><td>actress</td><td class="num">1</td><td>Berhasil</td></tr>
+          <tr><td>he − him + her</td><td>she</td><td class="num">1</td><td>Berhasil</td></tr>
+          <tr><td>films − film + movie</td><td>movies</td><td class="num">2</td><td>Berhasil</td></tr>
+          <tr><td>worst − bad + good</td><td>best</td><td class="num">3</td><td>Berhasil</td></tr>
+          <tr><td>husband − man + woman</td><td>wife</td><td class="num">4</td><td>Berhasil</td></tr>
+          <tr><td>father − man + woman</td><td>mother</td><td class="num">6</td><td>Setengah berhasil</td></tr>
+          <tr><td>king − man + woman</td><td>queen</td><td class="num">—</td><td>Gagal</td></tr>
+          <tr><td>paris − france + italy</td><td>rome</td><td class="num">—</td><td>Gagal</td></tr>
+          <tr><td>walking − walk + swim</td><td>swimming</td><td class="num">—</td><td>Gagal</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <h1>Under Maintenance</h1>
-    <p>
-      E-Book <strong>Pemrosesan Bahasa Alami</strong> sedang diperbarui.
-      Kami sedang menyiapkan materi dan tampilan yang lebih baik — silakan kembali lagi nanti.
-    </p>
+    <h3 id="ch2-5">2.5 Mengapa ada yang gagal?</h3>
+    <p>Kegagalan bukan karena model “bodoh”, tetapi karena data dan representasinya:</p>
+    <ul>
+      <li><strong>Domain korpus.</strong> Di ulasan film, “king” lebih sering berarti Stephen King, The Lion King, atau King Kong. Kata yang paling mirip justru “creator”, “mayor”, atau “author”.</li>
+      <li><strong>Frekuensi rendah.</strong> “indonesia” hanya muncul 8 kali; “rome” 72 kali. Vektor yang jarang dilatih hampir tidak bergerak.</li>
+      <li><strong>Relasi tidak ada di data.</strong> Ulasan film tidak membahas hubungan ibu kota–negara, jadi arah “paris − france + italy” tidak terbentuk.</li>
+      <li><strong>Tanpa morfologi.</strong> Model memperlakukan “walking” sebagai simbol utuh, tidak tahu bahwa <code>-ing</code> adalah akhiran.</li>
+      <li><strong>Sampah HTML.</strong> Token <code>\n</code> dan <code>br</code> sering muncul karena ada di data mentah.</li>
+    </ul>
+    <p>Ada juga efek semantik yang halus: kata sifat penilaian, baik positif maupun negatif, sama-sama muncul di pola “it was so ___”. Karena konteksnya mirip, vektornya bisa berdekatan meski maknanya berlawanan.</p>
+    <div class="callout"><span class="co-label">Inti</span><p>Embedding menangkap pola distribusional, bukan fakta dunia. Struktur di ruang vektor adalah cermin keteraturan bahasa di korpus. Ganti korpusnya, ganti pula “makna” yang terbentuk.</p></div>
+  </div>
+</section>
 
-    <div class="bar" role="progressbar" aria-label="Proses pemeliharaan" aria-valuetext="Sedang berlangsung">
-      <span></span>
-    </div>
-    <p class="status">Pemeliharaan sedang berlangsung…</p>
+<section class="chapter" id="ch-3" data-part="Bagian I">
+  <div class="ch-head">
+    <div class="ch-num">Bab 3</div>
+    <h2 id="ch3">Recurrent Layers: mengapa urutan tidak bisa dirata-ratakan</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Materi 3</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">“Red Sox defeat Yankees” dan “Yankees defeat Red Sox” memakai kata yang sama, tetapi artinya terbalik. Model yang hanya menjumlahkan kata tidak akan pernah bisa membedakannya. Bab ini menunjukkan mengapa, dan bagaimana RNN memperbaikinya.</p>
 
-    <div class="footer">
-      <strong>E-Book Pemrosesan Bahasa Alami</strong><br />
-      Terima kasih atas kesabaran Anda.
+    <h3 id="ch3-1">3.1 Masalah panjang yang berbeda-beda</h3>
+    <p>Jaringan saraf biasa membutuhkan masukan berukuran tetap. Kalimat panjangnya berbeda-beda. Kita perlu cara mengubah kalimat sepanjang apa pun menjadi satu vektor tetap. Ada tiga gagasan yang dibangun bertahap.</p>
+
+    <h3 id="ch3-2">3.2 Solusi 1: rata-rata embedding</h3>
+    <p>Rata-ratakan embedding semua kata. Cara ini cepat dan cukup menangkap “suasana” kalimat, tetapi dua kelemahannya fatal: urutan hilang, dan kata positif serta negatif bisa saling meniadakan.</p>
+    <p>Secara matematis, penjumlahan bersifat komutatif: <code>a + b = b + a</code>. Jadi kalimat dengan kata sama tetapi urutan berbeda menghasilkan vektor yang identik.</p>
+
+    <h3 id="ch3-3">3.3 Solusi 2: matriks identitas</h3>
+    <p>Kalimat dibaca kata per kata. Setiap langkah, state sebelumnya dikalikan matriks identitas lalu ditambah embedding kata berikutnya. Karena identitas tidak mengubah apa pun, hasilnya masih sama dengan penjumlahan biasa. Namun bentuk perhitungannya menjadi pondasi untuk langkah berikutnya.</p>
+
+    <h3 id="ch3-4">3.4 Solusi 3: matriks transisi yang dipelajari</h3>
+    <p>Ganti matriks identitas dengan matriks yang ikut dilatih. Sekarang kata yang masuk lebih awal dikalikan matriks lebih sering daripada kata yang masuk belakangan. Posisi kata mulai menentukan hasil. Inilah ide dasar <strong>Recurrent Neural Network</strong>.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Vektor kalimat dengan tiga cara penggabungan</caption>
+        <thead><tr><th>Cara</th><th>“Red Sox defeat Yankees”</th><th>“Yankees defeat Red Sox”</th><th>Jarak</th><th>Sama?</th></tr></thead>
+        <tbody>
+          <tr><td>Rata-rata</td><td>[0,1; 0,1; 0,075]</td><td>[0,1; 0,1; 0,075]</td><td class="num">≈ 0</td><td>Ya</td></tr>
+          <tr><td>Berurutan, identitas</td><td>[0,4; 0,4; 0,3]</td><td>[0,4; 0,4; 0,3]</td><td class="num">0</td><td>Ya</td></tr>
+          <tr><td>Berurutan, transisi terlatih</td><td>[2,05; 0,616; 0,914]</td><td>[−0,634; 0,265; −0,085]</td><td class="num">2,885</td><td>Tidak</td></tr>
+        </tbody>
+      </table>
     </div>
-  </main>
+    <p>Pada RNN yang dilatih dengan dataset bAbI, perplexity turun dari sekitar <strong>25,07 menjadi 4,16</strong> setelah 30.000 iterasi. Matriks recurrent juga bergeser cukup jauh dari identitas, dengan jarak 4,39. Artinya model memang belajar “cara membawa konteks”, bukan sekadar menjumlah.</p>
+
+    <h3 id="ch3-5">3.5 Bukti kepekaan terhadap urutan</h3>
+    <p>Dua potongan kalimat yang sama isinya tetapi diacak urutannya dibandingkan. Rata-rata embedding menghasilkan jarak nol. Hidden state RNN menghasilkan jarak yang sangat besar, dan tebakan kata berikutnya ikut berubah.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Potongan</th><th>Jarak rata-rata</th><th>Jarak hidden RNN</th><th>Tebakan kata berikutnya</th></tr></thead>
+        <tbody>
+          <tr><td>“mary moved to the”</td><td class="num">0</td><td class="num">360,27</td><td>bedroom. (0,371), the (0,195)</td></tr>
+          <tr><td>“the to moved mary”</td><td class="num">0</td><td class="num">—</td><td>bedroom. (0,998), bathroom. (0,001)</td></tr>
+          <tr><td>“john went to the”</td><td class="num">0</td><td class="num">578,09</td><td>the (0,993), bedroom. (0,002)</td></tr>
+          <tr><td>“to the john went”</td><td class="num">0</td><td class="num">—</td><td>bedroom. (1,0), bathroom. (0,0)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Perhatikan: tebakan RNN belum selalu benar. Untuk “john went to the”, model malah menebak “the”. Itu wajar untuk RNN yang sangat sederhana. Yang penting bukan akurasinya, tetapi bukti bahwa <strong>state berubah ketika urutan berubah</strong>.</p>
+
+    <h3 id="ch3-6">3.6 Mengapa recurrent mencatat urutan</h3>
+    <p>Bayangkan tiga kata masuk berurutan. Kata pertama dikalikan matriks transisi tiga kali, kata kedua dua kali, kata ketiga satu kali. Jika matriksnya identitas, semua perlakuan sama. Setelah matriks dilatih, setiap posisi mendapat “perlakuan” berbeda, dan di situlah urutan tercatat.</p>
+    <div class="callout"><span class="co-label">Inti</span><p>Rata-rata itu seperti menuang semua kata ke satu wadah lalu diaduk. Recurrent membaca sambil membawa ingatan yang diolah matriks yang sama di setiap langkah. Urutan menjadi informasi, bukan sekadar daftar kata.</p></div>
+  </div>
+</section>
+
+
+<section class="chapter" id="ch-4" data-part="Bagian I">
+  <div class="ch-head">
+    <div class="ch-num">Bab 4</div>
+    <h2 id="ch4">Dari RNN Manual ke PyTorch</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Materi 4</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Menulis forward pass, backpropagation, dan update bobot dengan NumPy bagus untuk memahami konsep, tetapi melelahkan dan mudah salah. PyTorch mengambil alih bagian yang berulang, sehingga kita bisa fokus pada desain model dan eksperimen.</p>
+
+    <h3 id="ch4-1">4.1 Lima konsep yang harus dipahami</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Konsep</th><th>Fungsi</th><th>Analogi</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tensor</strong></td><td>Array angka yang bisa dicatat operasinya untuk menghitung gradien</td><td>Kertas kerja yang mengingat setiap langkah</td></tr>
+          <tr><td><strong>Autograd</strong></td><td>Membuat graf komputasi dan mengisi <code>.grad</code> saat <code>backward()</code></td><td>Mesin yang menghitung “siapa salah berapa banyak”</td></tr>
+          <tr><td><strong>Optimizer</strong></td><td>Mengubah bobot berdasarkan gradien</td><td>Sopir yang mengoreksi arah berdasarkan peta</td></tr>
+          <tr><td><strong>Modul</strong></td><td><code>nn.Embedding</code>, <code>nn.RNN</code>, <code>nn.Linear</code>, <code>nn.CrossEntropyLoss</code></td><td>Komponen rakitan siap pakai</td></tr>
+          <tr><td><strong>Device</strong></td><td>CPU atau GPU</td><td>Dapur kecil atau dapur industri</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout def"><span class="co-label">Urutan wajib</span><p><code>optimizer.zero_grad()</code> → <code>loss.backward()</code> → <code>optimizer.step()</code>. <code>backward()</code> hanya menghitung gradien; <code>step()</code> yang benar-benar mengubah bobot. Lupa <code>zero_grad()</code> membuat gradien menumpuk dari langkah sebelumnya.</p></div>
+
+    <h3 id="ch4-2">4.2 Satu contoh, tiga laju pembelajaran</h3>
+    <p>Dataset satu contoh: “i love learning code” → “python”. Model dilatih 100 pembaruan dengan tiga learning rate berbeda, masing-masing dimulai dari bobot yang sama.</p>
+    <div class="codeblock">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>alur pelatihan</span><button class="copy" type="button">Salin</button></div>
+      <pre><code>for _ in range(updates):
+    optimizer.zero_grad()
+    loss = loss_fn(model(x_ids), target_id)
+    loss.backward()
+    optimizer.step()</code></pre>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>Pengaruh learning rate setelah 100 pembaruan</caption>
+        <thead><tr><th>lr</th><th>Loss awal</th><th>Loss akhir</th><th>p(“python”) awal</th><th>p(“python”) akhir</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0,01</td><td class="num">1,3978</td><td class="num">0,5223</td><td class="num">0,2471</td><td class="num">0,5932</td></tr>
+          <tr><td class="num">0,1</td><td class="num">1,3978</td><td class="num">0,0306</td><td class="num">0,2471</td><td class="num">0,9698</td></tr>
+          <tr><td class="num">0,5</td><td class="num">1,3978</td><td class="num">0,0054</td><td class="num">0,2471</td><td class="num">0,9946</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Makin besar learning rate, makin jauh bobot bergeser setiap langkah, sehingga loss turun lebih cepat. Tetapi ini belum berarti model paham bahasa. Model hanya pernah melihat satu kalimat dengan satu jawaban. Buktinya, ketika urutan kata dibalik menjadi “pemrograman belajar sedang saya”, model tetap menjawab “python” dengan peluang 0,9651.</p>
+    <div class="callout warn"><span class="co-label">Jebakan</span><p>Loss yang sangat kecil pada satu contoh hanya berarti model <strong>menghafal</strong>, bukan memahami. Learning rate besar bisa membuat hafalan datang lebih cepat, bukan pemahaman lebih baik.</p></div>
+
+    <h3 id="ch4-3">4.3 Rantai gradien: a pangkat T</h3>
+    <p>Pada RNN sederhana <code>h_t = a · h_{t−1}</code>, gradien setelah T langkah adalah <code>a^T</code>. Perbedaan kecil pada <code>a</code> menjadi sangat besar pada urutan panjang.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Besar gradien |a|^T</caption>
+        <thead><tr><th>a</th><th>T = 5</th><th>T = 20</th><th>T = 50</th><th>Perilaku</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0,9</td><td class="num">0,5905</td><td class="num">0,1216</td><td class="num">0,0052</td><td>Vanishing</td></tr>
+          <tr><td class="num">1,0</td><td class="num">1,0000</td><td class="num">1,0000</td><td class="num">1,0000</td><td>Stabil</td></tr>
+          <tr><td class="num">1,1</td><td class="num">1,6105</td><td class="num">6,7275</td><td class="num">117,39</td><td>Exploding</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Hasil ini sama persis dengan rumus <code>a^T</code>, artinya autograd menghitung aturan rantai yang sama dengan hitungan tangan. Inilah alasan munculnya GRU dan LSTM: RNN biasa tidak punya cara memilih informasi mana yang perlu dibawa terus.</p>
+
+    <h3 id="ch4-4">4.4 Temuan yang berlawanan dugaan</h3>
+    <p>Saya menduga setelah dilatih model akan makin peka terhadap urutan. Ternyata sebaliknya: jarak state antara urutan asli dan terbalik mengecil dari sekitar 0,166 menjadi 0,059. Dugaan saya, model tidak pernah diminta membedakan urutan — ia hanya diminta menjawab “python” — sehingga pelatihan mendorong state ke nilai mendekati 1, tempat <code>tanh</code> jenuh dan perbedaan masukan ikut terhapus.</p>
+    <p>Dugaan ini belum dibuktikan dengan percobaan lain, jadi ditulis sebagai dugaan, bukan fakta. Kebiasaan membedakan keduanya akan terus dipakai sampai akhir ebook.</p>
+    <div class="callout"><span class="co-label">Inti</span><p>PyTorch mempercepat eksperimen, tetapi tidak otomatis membuat eksperimen menjadi benar. Yang menentukan adalah data, tugas, dan cara membaca hasil.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-5" data-part="Bagian I">
+  <div class="ch-head">
+    <div class="ch-num">Bab 5</div>
+    <h2 id="ch5">LSTM dan GRU: gerbang untuk mengatur ingatan</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Materi 5</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">RNN biasa memperbarui state dengan matriks yang sama setiap langkah. Pada urutan panjang, gradien yang melewati banyak perkalian cenderung menyusut atau meledak. LSTM dan GRU menambahkan gerbang: angka antara 0 dan 1 yang mengatur seberapa banyak informasi boleh lewat.</p>
+
+    <h3 id="ch5-1">5.1 LSTM: dua state, tiga gerbang</h3>
+    <p>LSTM membawa dua state: <strong>cell state</strong> sebagai jalur memori jangka panjang, dan <strong>hidden state</strong> sebagai keluaran saat ini. Tiga gerbang mengatur aliran informasi.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Gerbang</th><th>Pertanyaan yang dijawab</th></tr></thead>
+        <tbody>
+          <tr><td>Forget gate</td><td>Informasi lama mana yang dipertahankan?</td></tr>
+          <tr><td>Input gate + candidate</td><td>Informasi baru apa yang perlu disimpan?</td></tr>
+          <tr><td>Output gate</td><td>Bagian memori mana yang ditampilkan sekarang?</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Karena cell state diperbarui dengan penjumlahan, bukan perkalian berulang seperti RNN, gradien lebih mudah mengalir jauh ke belakang. LSTM punya empat set bobot (forget, input, candidate, output).</p>
+
+    <h3 id="ch5-2">5.2 GRU: versi ringkas</h3>
+    <p>GRU hanya punya satu state dan dua gerbang: <strong>reset</strong> (kapan masa lalu boleh diabaikan saat membuat kandidat baru) dan <strong>update</strong> (seberapa banyak state lama dipertahankan). Parameternya lebih sedikit daripada LSTM, dan hasilnya sering mirip.</p>
+
+    <h3 id="ch5-3">5.3 Satu langkah LSTM dan GRU di NumPy</h3>
+    <p>Dengan bobot acak kecil (skala 0,1) dan bias nol, semua gerbang sigmoid bernilai sekitar 0,5. Cell state awal nol, sehingga seluruh kontribusi berasal dari input gate dan kandidat memori. Hasilnya sangat dekat nol.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Forward pass satu langkah, input [0,2; 0,1; 0,4], seed 42</caption>
+        <thead><tr><th>Model</th><th>Hidden state</th><th>Cell state</th><th>Gate rata-rata</th></tr></thead>
+        <tbody>
+          <tr><td>LSTM</td><td>[0,0004; −0,0109; −0,0201]</td><td>[0,0007; −0,0217; −0,0412]</td><td>0,5 (forget)</td></tr>
+          <tr><td>GRU</td><td>[−0,0014; 0,0057; −0,0078]</td><td>—</td><td>0,5 (update)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Cell state LSTM sekitar dua kali hidden state karena output gate dan <code>tanh</code> menekan nilainya. Ini hanya forward pass satu langkah tanpa pelatihan, jadi angkanya tidak mencerminkan kemampuan model pada tugas bahasa apa pun.</p>
+
+    <h3 id="ch5-4">5.4 Perbandingan RNN, LSTM, GRU di PyTorch</h3>
+    <p>Dataset: empat kata masukan, target kata kelima, pola tetap. Contoh: “kita sedang minum teh” → “hangat”. Ketiga model dilatih 100 epoch dengan optimizer Adam, lr 0,02, dan gradient clipping 1,0.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Loss awal</th><th>Loss akhir</th><th>Akurasi latih</th><th>Akurasi uji</th><th>Parameter</th></tr></thead>
+        <tbody>
+          <tr><td>RNN</td><td class="num">3,3262</td><td class="num">0,0022</td><td class="num">1,00</td><td class="num">1,00</td><td class="num">1.147</td></tr>
+          <tr><td>LSTM</td><td class="num">3,1591</td><td class="num">0,0017</td><td class="num">1,00</td><td class="num">1,00</td><td class="num">2.587</td></tr>
+          <tr><td>GRU</td><td class="num">3,1838</td><td class="num">0,0019</td><td class="num">1,00</td><td class="num">1,00</td><td class="num">2.107</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>LSTM punya loss akhir paling kecil, tetapi selisihnya tidak mengubah akurasi. Ketiga model sama-sama sempurna pada dataset ini.</p>
+
+    <h3 id="ch5-5">5.5 Variasi jumlah epoch</h3>
+    <p>Karena 10, 30, dan 100 epoch sama-sama 100%, ditambahkan 1, 3, dan 5 epoch agar fase awal belajar terlihat.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Akurasi uji menurut jumlah epoch</caption>
+        <thead><tr><th>Epoch</th><th>RNN</th><th>LSTM</th><th>GRU</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0 (acak)</td><td class="num">0,000</td><td class="num">0,083</td><td class="num">0,000</td></tr>
+          <tr><td class="num">1</td><td class="num">0,625</td><td class="num">0,250</td><td class="num">0,292</td></tr>
+          <tr><td class="num">3</td><td class="num">0,750</td><td class="num">0,750</td><td class="num">0,875</td></tr>
+          <tr><td class="num">5</td><td class="num">1,000</td><td class="num">0,958</td><td class="num">1,000</td></tr>
+          <tr><td class="num">10</td><td class="num">1,000</td><td class="num">1,000</td><td class="num">1,000</td></tr>
+          <tr><td class="num">30</td><td class="num">1,000</td><td class="num">1,000</td><td class="num">1,000</td></tr>
+          <tr><td class="num">100</td><td class="num">1,000</td><td class="num">1,000</td><td class="num">1,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Di epoch awal, RNN dan GRU belajar lebih cepat, sedangkan LSTM paling lambat. Pada 10 epoch, loss akhir LSTM justru paling besar (0,929 berbanding RNN 0,483 dan GRU 0,554). Perbedaan ini hilang setelah sekitar 10–20 epoch.</p>
+
+    <h3 id="ch5-6">5.6 Mengapa semuanya bisa 100%?</h3>
+    <p>Karena datasetnya terlalu mudah. Setiap kata terakhir hanya punya satu pasangan target: “teh” → “hangat”, “bahasa” → “indonesia”, “buku” → “cerita”, “nasi” → “goreng”. Aturan sederhana “lihat kata terakhir saja” sudah mencapai akurasi uji <strong>100%</strong>.</p>
+    <p>Artinya model tidak perlu membawa informasi dari awal kalimat. Keunggulan gerbang LSTM dan GRU tidak punya kesempatan untuk terlihat. Untuk mengujinya, target harus bergantung pada kata pertama, misalnya nama kota di awal, lalu disisipi kata pengisi dengan panjang bervariasi.</p>
+    <div class="callout warn"><span class="co-label">Jebakan</span><p>Akurasi 100% bisa berarti model hebat, atau bisa berarti tugasnya terlalu mudah. Sebelum membanggakan hasil, cek apakah baseline sederhana juga mencapai angka yang sama.</p></div>
+    <div class="callout"><span class="co-label">Inti</span><p>Model yang lebih rumit tidak otomatis lebih baik. Pada tugas sederhana, RNN lebih cepat, lebih hemat parameter, dan sama akurat. Pilihan model harus mengikuti kebutuhan tugas, bukan gengsi arsitektur.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-6" data-part="Bagian I">
+  <div class="ch-head">
+    <div class="ch-num">Bab 6</div>
+    <h2 id="ch6">Pengantar Transformer: attention sebagai jembatan konteks</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Materi 6</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">RNN membaca kata satu per satu. Untuk kalimat panjang, informasi dari awal bisa memudar dan prosesnya tidak bisa diparalelkan. Attention menawarkan jalan lain: setiap kata boleh melihat semua kata lain, lalu memutuskan siapa yang paling relevan.</p>
+
+    <h3 id="ch6-1">6.1 Leher botol seq2seq</h3>
+    <p>Pada penerjemahan tanpa attention, encoder membaca seluruh kalimat sumber lalu merangkumnya menjadi satu vektor. Decoder harus menghasilkan seluruh kalimat target hanya dari vektor itu. Untuk kalimat panjang, satu vektor menjadi leher botol.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Informasi sumber yang bisa dipakai decoder</th></tr></thead>
+        <tbody>
+          <tr><td>Seq2seq tanpa attention</td><td>Hanya satu vektor ringkasan berukuran tetap. Vektor yang sama dipakai untuk semua kata target.</td></tr>
+          <tr><td>Seq2seq dengan attention</td><td>Semua state encoder bisa dilihat lagi di setiap langkah, dengan bobot yang dihitung ulang sesuai konteks.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="ch6-2">6.2 Self-attention</h3>
+    <p>Ide attention dipakai di dalam satu kalimat: setiap kata melihat semua kata lain. Keluarannya adalah <strong>gabungan berbobot</strong> dari vektor value, dengan bobot yang jumlahnya 1. Kata yang lebih relevan mendapat bobot lebih besar.</p>
+    <p>Karena self-attention sendiri tidak tahu urutan, ditambahkan <strong>positional embedding</strong>. Tanpa itu, “Saya mengejar kucing” dan “Kucing mengejar saya” akan terlihat sama.</p>
+
+    <h3 id="ch6-3">6.3 Demonstrasi gabungan berbobot</h3>
+    <p>Tiga vektor value: “Saya” = [2, 0], “belajar” = [0, 4], “python” = [2, 4]. Dua distribusi bobot dicoba.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Bobot</th><th>Keluaran</th><th>Penjelasan</th></tr></thead>
+        <tbody>
+          <tr><td>[0,8; 0,1; 0,1]</td><td>[1,8; 0,8]</td><td>Posisi pertama mendominasi</td></tr>
+          <tr><td>[0,1; 0,1; 0,8]</td><td>[1,8; 3,6]</td><td>Posisi ketiga mendominasi komponen kedua</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Komponen pertama tetap 1,8 karena “Saya” dan “python” sama-sama bernilai 2 di komponen itu. Komponen kedua naik dari 0,8 ke 3,6 karena “python” bernilai 4, sedangkan “Saya” bernilai 0. Keluaran hanya berubah di komponen tempat vektor yang bertukar bobot memang berbeda.</p>
+
+    <h3 id="ch6-4">6.4 Scaled dot-product attention</h3>
+    <p>Secara ringkas: dari representasi <code>X</code> dibentuk Query (apa yang dicari), Key (apa yang ditawarkan), dan Value (isi yang diambil). Skor dihitung dengan <code>QKᵀ</code>, dibagi <code>√d_k</code>, lalu diubah softmax menjadi bobot. Keluaran adalah <code>A·V</code>.</p>
+    <div class="codeblock">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>inti scaled dot-product attention</span><button class="copy" type="button">Salin</button></div>
+      <pre><code>Q, K, V = X @ W_Q, X @ W_K, X @ W_V
+scores  = Q @ K.T / np.sqrt(d_k)
+weights = softmax(scores)
+output  = weights @ V</code></pre>
+    </div>
+    <p>Pada demo dengan 5 token dan <code>d_k = 4</code>, bentuk Q, K, V adalah (5, 4), matriks attention (5, 5), dan keluaran (5, 4). Setiap baris matriks attention berjumlah 1, bukti softmax bekerja.</p>
+
+    <h3 id="ch6-5">6.5 Enam kalimat, dua label</h3>
+    <p>Model sentimen siap pakai diuji pada enam kalimat: dua positif, dua negatif, dua ambigu. Model hanya punya dua label, jadi kalimat netral tetap dipaksa masuk salah satunya.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Kalimat</th><th>Kelompok</th><th>Prediksi</th><th>Skor</th></tr></thead>
+        <tbody>
+          <tr><td>This laptop runs smoothly and the battery lasts all day.</td><td>Positif</td><td>POSITIVE</td><td class="num">0,9895</td></tr>
+          <tr><td>The staff were friendly and the food arrived quickly.</td><td>Positif</td><td>POSITIVE</td><td class="num">0,9993</td></tr>
+          <tr><td>The app keeps crashing and support never replied.</td><td>Negatif</td><td>NEGATIVE</td><td class="num">0,9987</td></tr>
+          <tr><td>I waited two hours and the room was still dirty.</td><td>Negatif</td><td>NEGATIVE</td><td class="num">0,9994</td></tr>
+          <tr><td>The movie was not bad, but I would not watch it again.</td><td>Ambigu</td><td>NEGATIVE</td><td class="num">0,9891</td></tr>
+          <tr><td>The plot is predictable, yet the acting saved it.</td><td>Ambigu</td><td>POSITIVE</td><td class="num">0,9782</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Perhatikan kalimat kelima: “not bad” positif, tetapi “would not watch it again” negatif. Model memilih negatif. Kalimat keenam: “predictable” negatif, tetapi “acting saved it” positif. Model memilih positif. Keduanya masuk akal, tetapi skornya tetap tinggi. Softmax selalu memaksa salah satu label menang, bahkan ketika teksnya benar-benar berimbang.</p>
+
+    <h3 id="ch6-6">6.6 Jenis arsitektur Transformer</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Jenis</th><th>Contoh</th><th>Cocok untuk</th></tr></thead>
+        <tbody>
+          <tr><td>Encoder saja</td><td>BERT, DistilBERT, RoBERTa</td><td>Klasifikasi, NER, QA ekstraktif</td></tr>
+          <tr><td>Decoder saja</td><td>GPT</td><td>Membuat teks</td></tr>
+          <tr><td>Encoder–decoder</td><td>T5, BART</td><td>Penerjemahan, ringkasan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><span class="co-label">Inti</span><p>Attention pada dasarnya adalah rata-rata berbobot. Yang membuatnya kuat adalah bobotnya dihitung sesuai konteks, dan setiap kata bisa langsung melihat semua kata lain tanpa melewati rantai recurrent.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-7" data-part="Bagian I">
+  <div class="ch-head">
+    <div class="ch-num">Bab 7</div>
+    <h2 id="ch7">Anatomi dan Perhitungan Transformer</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Materi 7</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Satu blok encoder menerima matriks (token × dimensi model), mencampur informasi antartoken lewat self-attention, lalu mengolah setiap token secara terpisah lewat feed-forward network. Residual dan LayerNorm menjaga sinyal tetap stabil.</p>
+
+    <h3 id="ch7-1">7.1 Token embedding + positional embedding</h3>
+    <p>Token embedding membawa informasi isi. Positional embedding menambahkan informasi posisi. Jumlah keduanya menjadi representasi awal.</p>
+    <p>Pada demo dengan kalimat “Saya sedang belajar pemrograman python”, token “belajar” di posisi 2 memiliki token embedding <code>[−1,3527; −1,6959; 0,5667; 0,7935; 0,5988; −1,5551; −0,3414; 1,853]</code>. Positional embedding posisi 2 adalah <code>[1,5091; 2,082; 1,7067; 2,3804; −1,1256; −0,317; −1,0925; −0,0852]</code>. Gabungannya <code>[0,1565; 0,386; 2,2734; 3,1739; −0,5268; −1,8721; −1,4338; 1,7678]</code>.</p>
+    <p>Dua kemunculan token yang sama di posisi berbeda akan menghasilkan representasi berbeda setelah ditambah positional embedding. Inilah cara Transformer membedakan urutan.</p>
+
+    <h3 id="ch7-2">7.2 Q, K, V</h3>
+    <p>Dari matriks <code>X</code> dibentuk tiga proyeksi:</p>
+    <ul>
+      <li><strong>Query (Q)</strong>: apa yang dicari posisi ini.</li>
+      <li><strong>Key (K)</strong>: apa yang ditawarkan setiap posisi.</li>
+      <li><strong>Value (V)</strong>: isi yang akan diambil jika posisi itu relevan.</li>
+    </ul>
+    <p>Skor <code>QKᵀ</code> mengukur kecocokan query dengan setiap key. Setelah softmax, skor menjadi bobot. Keluaran adalah jumlah berbobot dari value.</p>
+
+    <h3 id="ch7-3">7.3 Penskalaan dan softmax</h3>
+    <p>Dot product cenderung membesar jika vektor makin panjang. Membagi dengan <code>√d_k</code> menjaga skor tetap wajar agar softmax tidak langsung menumpuk hampir semua bobot di satu posisi. Urutan bobot tidak berubah; hanya ketajamannya.</p>
+    <div class="callout note"><span class="co-label">Catatan</span><p>Penskalaan bukan kosmetik. Tanpa penskalaan, softmax bisa jenuh: satu posisi mendapat bobot mendekati 1 dan posisi lain mendekati 0, sehingga gradien hampir hilang.</p></div>
+
+    <h3 id="ch7-4">7.4 Multi-head attention</h3>
+    <p>Beberapa attention dijalankan bersamaan dengan proyeksi berbeda. Setiap “kepala” bisa menangkap jenis hubungan yang berbeda: sintaksis, referensi, atau pola posisi. Hasilnya digabung dan diproyeksikan kembali.</p>
+
+    <h3 id="ch7-5">7.5 Residual, LayerNorm, dan FFN</h3>
+    <p>Setelah attention, keluaran ditambahkan kembali ke masukan (<strong>residual</strong>), lalu dinormalisasi (<strong>LayerNorm</strong>). Setelah itu setiap token diolah sendiri-sendiri oleh feed-forward network, ditambah residual kedua, dan dinormalisasi lagi.</p>
+    <p>Residual menjaga sinyal gradien tetap mengalir melewati lapisan dalam. LayerNorm menstabilkan distribusi nilai antar lapisan. FFN memberi kapasitas non-linear per token.</p>
+
+    <h3 id="ch7-6">7.6 Decoder: causal mask dan cross-attention</h3>
+    <p>Pada decoder autoregresif, posisi ke-i hanya boleh mengakses posisi 0 sampai i. <strong>Causal mask</strong> menyetel skor posisi masa depan ke negatif tak hingga sebelum softmax, sehingga bobotnya menjadi nol. Matriks attention yang dihasilkan berbentuk segitiga bawah.</p>
+    <p><strong>Cross-attention</strong> membuat decoder bisa melihat keluaran encoder: query berasal dari decoder, key dan value dari encoder.</p>
+
+    <h3 id="ch7-7">7.7 Bentuk tensor di satu blok encoder</h3>
+    <p>Pada demo dengan 5 token dan <code>d_model = 8</code>, masukan dan keluaran blok sama-sama berbentuk (1, 5, 8). Matriks attention berbentuk (1, 5, 5).</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Alur bentuk data di dalam blok</caption>
+        <thead><tr><th>Tahap</th><th>Bentuk</th><th>Mencampur antartoken?</th></tr></thead>
+        <tbody>
+          <tr><td>X (token + posisi)</td><td>(3, 2)</td><td>Tidak</td></tr>
+          <tr><td>A (bobot attention)</td><td>(3, 3)</td><td><strong>Ya</strong></td></tr>
+          <tr><td>Z = A·V</td><td>(3, 2)</td><td><strong>Ya</strong></td></tr>
+          <tr><td>X + Z</td><td>(3, 2)</td><td>Tidak</td></tr>
+          <tr><td>LayerNorm</td><td>(3, 2)</td><td>Tidak</td></tr>
+          <tr><td>FFN tengah</td><td>(3, 4)</td><td>Tidak</td></tr>
+          <tr><td>FFN keluaran</td><td>(3, 2)</td><td>Tidak</td></tr>
+          <tr><td>Keluaran blok</td><td>(3, 2)</td><td>Tidak</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Pencampuran antartoken hanya terjadi di bagian attention. Tahap lain bekerja per token. Karena bentuk keluaran sama dengan masukan, blok yang sama bisa ditumpuk berkali-kali.</p>
+    <div class="callout"><span class="co-label">Inti</span><p>Di dalam satu blok Transformer, token hanya “mengobrol” di bagian attention. Bagian lainnya mengolah setiap token sendiri-sendiri. Bentuk yang terjaga membuat arsitektur ini bisa dalam tanpa kehilangan jejak.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-8" data-part="Bagian I">
+  <div class="ch-head">
+    <div class="ch-num">Bab 8</div>
+    <h2 id="ch8">Klasifikasi Teks dengan Transformer</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Materi 8</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Sampai sini, semua komponen sudah ada: tokenizer, embedding, attention, dan lapisan keluaran. Bab ini merakitnya menjadi tugas nyata: menebak emosi dari kalimat bahasa Inggris.</p>
+
+    <h3 id="ch8-1">8.1 Tiga tahap fine-tuning</h3>
+    <ol class="steps">
+      <li><b>Siapkan data berlabel</b>Pastikan tidak ada kebocoran antara latih, validasi, dan uji.</li>
+      <li><b>Tokenisasi</b>Gunakan tokenizer yang cocok dengan model. Padding, truncation, dan attention mask disiapkan.</li>
+      <li><b>Latih kepala klasifikasi</b>Tambahkan lapisan linear di atas representasi [CLS], lalu perbarui sebagian atau seluruh parameter encoder.</li>
+    </ol>
+    <div class="callout def"><span class="co-label">Definisi</span><p><strong>Fine-tuning</strong> adalah melanjutkan pelatihan model yang sudah pra-latih pada data tugas tertentu. Berbeda dari melatih dari nol, model sudah membawa pengetahuan umum tentang bahasa.</p></div>
+
+    <h3 id="ch8-2">8.2 Data dan kebocoran</h3>
+    <p>Dataset Emotion berisi enam label: sadness, joy, love, anger, fear, surprise. Pada eksperimen UTS dipakai subset 2.000 latih, 500 validasi, dan 500 uji. Distribusi latih timpang: joy 5.362, sadness 4.666, love 1.304, anger 2.159, fear 1.937, surprise 572.</p>
+    <p>Pemeriksaan kebocoran dilakukan dengan membandingkan teks yang sudah dinormalisasi antarsplit. Hasilnya nol teks yang sama. Ini penting: tanpa pemeriksaan, skor uji bisa terlihat bagus hanya karena model pernah melihat teks yang sama.</p>
+
+    <h3 id="ch8-3">8.3 Tokenizer subword</h3>
+    <p>DistilBERT memakai WordPiece. Kata yang jarang dipecah menjadi subkata. “outcasted” menjadi <code>out</code>, <code>##cast</code>, <code>##ed</code>, sedangkan “tired” tetap utuh. Subkata membantu model menangani kata baru tanpa kosakata yang tak terbatas.</p>
+    <p>Dalam satu batch, kalimat disamakan panjangnya dengan <strong>padding</strong>, yang terlalu panjang dipotong (<strong>truncation</strong>), dan <strong>attention mask</strong> memberi tahu model mana token asli dan mana padding.</p>
+
+    <h3 id="ch8-4">8.4 Konfigurasi eksperimen</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pengaturan</th><th>Nilai</th></tr></thead>
+        <tbody>
+          <tr><td>Model</td><td><code>distilbert-base-uncased</code></td></tr>
+          <tr><td>Panjang maksimum</td><td>128 token</td></tr>
+          <tr><td>Epoch</td><td>3</td></tr>
+          <tr><td>Learning rate</td><td>2×10⁻⁵</td></tr>
+          <tr><td>Batch</td><td>32 latih, 64 evaluasi</td></tr>
+          <tr><td>Optimizer</td><td>AdamW</td></tr>
+          <tr><td>Device</td><td>CPU</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="ch8-5">8.5 Hasil</h3>
+    <p>F1 makro validasi naik dari 0,2344 (epoch 1) menjadi 0,4958 (epoch 2) dan 0,7963 (epoch 3). Pada data uji, F1 makro mencapai <strong>0,7590</strong> dengan akurasi 0,85.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Laporan klasifikasi pada 500 data uji</caption>
+        <thead><tr><th>Kelas</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead>
+        <tbody>
+          <tr><td>sadness</td><td class="num">0,89</td><td class="num">0,91</td><td class="num">0,90</td><td class="num">148</td></tr>
+          <tr><td>joy</td><td class="num">0,82</td><td class="num">0,97</td><td class="num">0,89</td><td class="num">151</td></tr>
+          <tr><td>love</td><td class="num">0,76</td><td class="num">0,33</td><td class="num">0,46</td><td class="num">39</td></tr>
+          <tr><td>anger</td><td class="num">0,82</td><td class="num">0,86</td><td class="num">0,84</td><td class="num">79</td></tr>
+          <tr><td>fear</td><td class="num">0,90</td><td class="num">0,80</td><td class="num">0,85</td><td class="num">70</td></tr>
+          <tr><td>surprise</td><td class="num">0,70</td><td class="num">0,54</td><td class="num">0,61</td><td class="num">13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Kelas minoritas adalah masalah utama. “love” hanya punya 39 contoh uji dan recall-nya 0,33; “surprise” hanya 13 contoh dan recall-nya 0,54. Akurasi 0,85 terlihat baik, tetapi F1 makro 0,76 menunjukkan bahwa kelas kecil belum dikuasai.</p>
+
+    <h3 id="ch8-6">8.6 Apa yang berubah dengan 5 epoch dan validasi lebih kecil?</h3>
+    <p>Pada replikasi dengan 2.000 latih, 300 validasi, dan 300 uji, pelatihan 5 epoch memilih checkpoint terbaik di epoch 3: akurasi validasi 0,910 dan F1 makro 0,884. Pada data uji, hasilnya akurasi 0,887 dan F1 makro 0,861.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Dua konfigurasi, bukan perbandingan terkontrol</caption>
+        <thead><tr><th>Konfigurasi</th><th>Latih / Val / Uji</th><th>Epoch</th><th>F1 uji</th></tr></thead>
+        <tbody>
+          <tr><td>Eksperimen UTS</td><td>2.000 / 500 / 500</td><td class="num">3</td><td class="num">0,759</td></tr>
+          <tr><td>Replikasi</td><td>2.000 / 300 / 300</td><td class="num">5 (terbaik 3)</td><td class="num">0,861</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Selisih ini <strong>bukan</strong> bukti bahwa 5 epoch lebih baik, karena ukuran validasi dan uji berbeda. Yang bisa disimpulkan: memilih checkpoint berdasarkan validasi, lalu berhenti sebelum overfitting, memberi hasil yang lebih stabil. Kurva validasi pada replikasi menunjukkan loss validasi naik setelah epoch 3, tanda overfitting.</p>
+
+    <h3 id="ch8-7">8.7 Pelajaran evaluasi</h3>
+    <ul>
+      <li><strong>F1 makro sensitif terhadap kelas minoritas.</strong> Kelas dengan sedikit contoh menarik rata-rata turun.</li>
+      <li><strong>Akurasi saja tidak cukup.</strong> Pada data timpang, akurasi bisa tinggi meski kelas kecil diabaikan.</li>
+      <li><strong>Validasi memilih, uji menguji.</strong> Data uji hanya dipakai sekali, setelah semua keputusan ditetapkan.</li>
+      <li><strong>Baca kesalahan.</strong> Confusion matrix menunjukkan kelas mana yang saling tertukar, bukan hanya seberapa banyak.</li>
+    </ul>
+    <div class="callout"><span class="co-label">Inti</span><p>Fine-tuning bukan sekadar menambah lapisan di atas model beku. Seluruh encoder menyesuaikan diri dengan domain data. Tetapi penyesuaian itu harus diukur dengan metrik yang tidak menipu dan data uji yang benar-benar bersih.</p></div>
+  </div>
+</section>
+
+
+<section id="bagian-2" data-part="Bagian II">
+  <div class="part-intro">
+    <p class="part-label">Bagian II · Pendalaman</p>
+    <h1>Membaca hasil, bukan hanya menjalankannya</h1>
+    <p>Bagian I mengajarkan cara merakit model. Bagian II mengajarkan cara curiga. Lima bab di sini melengkapi hal yang paling sering terlewat: membaca struktur kalimat, mengenali tugas yang terlalu mudah, menghitung Transformer dengan tangan, dan menilai hasil tanpa menipu diri sendiri.</p>
+  </div>
+</section>
+
+<section class="chapter" id="ch-9" data-part="Bagian II">
+  <div class="ch-head">
+    <div class="ch-num">Bab 9</div>
+    <h2 id="ch9">Melengkapi Cara Membaca Teks</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Modul 1–2 · pendalaman</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Tokenisasi memberi tahu <em>apa</em> kata-kata dalam kalimat. Ia tidak memberi tahu <em>siapa melakukan apa kepada siapa</em>. Dua kalimat bisa punya token yang sama persis tetapi hubungan antarkatanya berbeda. Di sinilah parsing dan analisis dependensi masuk.</p>
+
+    <h3 id="ch9-1">9.1 Tiga lapis yang sering tertukar</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Perbedaan tugas dalam pipeline klasik</caption>
+        <thead><tr><th>Lapis</th><th>Menjawab</th><th>Contoh keluaran</th></tr></thead>
+        <tbody>
+          <tr><td>Tokenisasi</td><td>Apa saja potongan teksnya?</td><td><code>Saya</code>, <code>membaca</code>, <code>buku</code>, <code>.</code></td></tr>
+          <tr><td>POS tagging</td><td>Apa jenis kata tiap token?</td><td>PRON, VERB, NOUN, PUNCT</td></tr>
+          <tr><td>Dependency parsing</td><td>Siapa bergantung pada siapa?</td><td><code>membaca</code> ← subjek <code>Saya</code>, objek <code>buku</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>POS tagging bersifat <strong>lokal</strong>: ia memberi label pada satu token berdasarkan konteks dekatnya. Dependency parsing bersifat <strong>relasional</strong>: ia membangun pohon yang menghubungkan seluruh kalimat. Sebuah kata bisa berlabel VERB yang benar tetapi tetap salah dihubungkan ke objek yang keliru.</p>
+
+    <h3 id="ch9-2">9.2 Pohon dependensi dan label relasi</h3>
+    <p>Hasil parsing biasanya disajikan sebagai pasangan <em>kepala</em> (head) dan <em>dependent</em>, ditambah label relasi. Untuk kalimat “The old man read the book in the library”, pohonnya kurang lebih seperti ini:</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Contoh relasi dependensi (disederhanakan)</caption>
+        <thead><tr><th>Dependent</th><th>Head</th><th>Relasi</th><th>Arti</th></tr></thead>
+        <tbody>
+          <tr><td>man</td><td>read</td><td><code>nsubj</code></td><td>pelaku</td></tr>
+          <tr><td>book</td><td>read</td><td><code>dobj</code></td><td>objek langsung</td></tr>
+          <tr><td>old</td><td>man</td><td><code>amod</code></td><td>penjelas sifat</td></tr>
+          <tr><td>library</td><td>read</td><td><code>nmod</code></td><td>keterangan tempat</td></tr>
+          <tr><td>in</td><td>library</td><td><code>case</code></td><td>penanda preposisi</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Pohon ini memungkinkan pertanyaan seperti “siapa yang membaca?” dijawab dengan menelusuri relasi <code>nsubj</code>, bukan dengan menebak dari urutan kata. Pada bahasa dengan urutan bebas, kemampuan ini jauh lebih penting daripada pada bahasa Inggris.</p>
+
+    <h3 id="ch9-3">9.3 Ketika model Inggris membaca bahasa Indonesia</h3>
+    <p>Pada replikasi, paragraf bahasa Indonesia dianalisis dengan model <code>en_core_web_sm</code>. Hasilnya: <strong>41 token</strong>, <strong>2 kalimat</strong>, dan <strong>32 dari 41 token</strong> dilabeli PROPN. Tidak ada satu pun token yang dikenali sebagai VERB.</p>
+    <div class="metrics">
+      <div class="metric"><div class="v">41</div><div class="k">token</div></div>
+      <div class="metric"><div class="v">2</div><div class="k">kalimat</div></div>
+      <div class="metric"><div class="v">32/41</div><div class="k">dilabeli PROPN</div></div>
+      <div class="metric"><div class="v">0</div><div class="k">VERB terdeteksi</div></div>
+      <div class="metric"><div class="v">6</div><div class="k">entitas</div></div>
+    </div>
+    <p>Ini bukan kegagalan acak. Model dilatih pada OntoNotes bahasa Inggris, tempat nama diri sering berupa rangkaian kata berhuruf kapital. Ketika bertemu kata yang tidak dikenal, model cenderung memilih label yang paling “aman” menurut pengalaman latihnya: PROPN. Karena tidak ada VERB, pohon dependensi ikut runtuh — tidak ada predikat yang bisa menjadi akar.</p>
+    <div class="callout warn"><span class="co-label">Peringatan</span><p>Parser yang menghasilkan pohon untuk setiap kalimat belum tentu pohon yang benar. Ketika tidak ada VERB, hasil parsing sebaiknya dianggap tidak valid, bukan “hampir benar”.</p></div>
+
+    <h3 id="ch9-4">9.4 Stopword: daftar versus frekuensi</h3>
+    <p>Stopword adalah kata yang dianggap tidak membawa makna topik, seperti “the”, “is”, “at”. Ada dua cara menyusunnya. Cara pertama memakai daftar bawaan bahasa. Cara kedua menghitung frekuensi dari korpus dan mengambil kata yang paling sering muncul.</p>
+    <p>Pada eksperimen ini, model kosong <code>spacy.blank("id")</code> dipakai untuk memeriksa token mana yang termasuk stopword bahasa Indonesia. Dari 41 token, <strong>21 token</strong> ditandai sebagai stopword. Yang menarik: daftar stopword Indonesia bawaan spaCy memuat kata seperti “ada”, “adalah”, “dan”, tetapi tidak selalu memuat kata yang paling sering muncul di korpus tertentu.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Dua pendekatan stopword</caption>
+        <thead><tr><th>Pendekatan</th><th>Kelebihan</th><th>Kelemahan</th></tr></thead>
+        <tbody>
+          <tr><td>Daftar bawaan</td><td>Cepat, dapat diprediksi, mudah diaudit</td><td>Tidak menyesuaikan domain; bisa membuang kata penting seperti “tidak”</td></tr>
+          <tr><td>Frekuensi korpus</td><td>Menyesuaikan data nyata</td><td>Kata domain yang sangat sering bisa ikut terbuang</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Untuk analisis sentimen, membuang “tidak” adalah bencana. “Bagus” dan “tidak bagus” menjadi identik setelah stopword removal. Karena itu, pada proyek Bagian III, stopword removal <strong>tidak</strong> dipakai; tokenizer subword Transformer menangani kata fungsi secara kontekstual.</p>
+    <div class="callout def"><span class="co-label">Definisi</span><p><strong>Stopword removal</strong> membuang kata fungsi sebelum pemodelan. Ia berguna untuk topik modeling dan pencarian, tetapi berbahaya untuk tugas yang peka terhadap negasi dan urutan.</p></div>
+
+    <h3 id="ch9-5">9.5 QA ekstraktif dan pertanyaan tanpa jawaban</h3>
+    <p>Pada Bab 1 sudah disinggung bahwa QA ekstraktif selalu memilih potongan teks. Di sini masalahnya diperiksa lebih sistematis dengan tiga jenis pertanyaan pada satu konteks.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Perilaku model QA pada tiga jenis pertanyaan</caption>
+        <thead><tr><th>Jenis</th><th>Pertanyaan</th><th>Jawaban</th><th>Skor</th><th>Benar?</th></tr></thead>
+        <tbody>
+          <tr><td>Jawaban jelas</td><td>Where was the laptop bought?</td><td>TechMart in Jakarta</td><td class="num">0,601</td><td>Ya</td></tr>
+          <tr><td>Ambigu</td><td>What is wrong with the laptop?</td><td>The screen is bright</td><td class="num">0,330</td><td>Tidak</td></tr>
+          <tr><td>Tidak ada jawaban</td><td>How much did it cost?</td><td>three hours</td><td class="num">0,439</td><td>Tidak</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Tiga pola muncul. Pertama, skor tinggi tidak menjamin benar: jawaban “three hours” mendapat 0,439, lebih tinggi daripada jawaban ambigu yang juga salah. Kedua, model tidak punya kelas “tidak ada jawaban” karena dilatih pada SQuAD 1.1. Ketiga, opsi <code>handle_impossible_answer</code> hanya berguna bila model dasarnya memang dilatih dengan contoh tanpa jawaban, seperti SQuAD 2.0.</p>
+    <p>Ada satu detail teknis yang penting: skor QA adalah fungsi dari logit awal dan akhir rentang jawaban, bukan probabilitas bahwa jawaban itu benar di dunia nyata. Model bisa sangat yakin memilih potongan yang sama sekali tidak relevan.</p>
+
+    <h3 id="ch9-6">9.6 Membaca keluaran sebagai bukti</h3>
+    <p>Kebiasaan yang dibangun di bab ini sederhana: sebelum percaya pada keluaran, tanyakan tiga hal.</p>
+    <ol class="steps">
+      <li><b>Apa bahasa data latihnya?</b>Model Inggris pada teks Indonesia akan gagal di POS, NER, dan parsing, walau tokenisasi terlihat rapi.</li>
+      <li><b>Apa jenis tugasnya?</b>QA ekstraktif tidak bisa menolak. Model dua label memaksa teks netral masuk salah satu kelas.</li>
+      <li><b>Apa arti skornya?</b>Skor mengukur keyakinan model terhadap pilihannya, bukan kebenaran faktual.</li>
+    </ol>
+    <div class="callout"><span class="co-label">Inti</span><p>Struktur kalimat adalah informasi yang tidak terlihat dari daftar token. Parsing menambahkan hubungan; stopword menghapus sebagian informasi; QA ekstraktif menambahkan batas tugas. Ketiganya harus dibaca bersama, bukan terpisah.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-10" data-part="Bagian II">
+  <div class="ch-head">
+    <div class="ch-num">Bab 10</div>
+    <h2 id="ch10">Kapan Model Benar-Benar Belajar?</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Modul 3–5 · pendalaman</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Akurasi 100% terdengar seperti akhir yang bahagia. Sering kali ia justru tanda bahwa pertanyaannya terlalu mudah. Bab ini membongkar tiga eksperimen yang tampak berhasil, lalu menunjukkan baseline sederhana yang mengalahkan atau menyamai model rumit.</p>
+
+    <h3 id="ch10-1">10.1 Baseline “kata terakhir”</h3>
+    <p>Pada dataset mainan Bab 5, setiap kalimat diakhiri kata kunci yang selalu berpasangan dengan satu target. Aturan paling naif — <em>lihat kata terakhir, petakan ke target</em> — mencapai akurasi uji <strong>100%</strong> tanpa jaringan saraf sama sekali.</p>
+    <div class="codeblock">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>baseline tanpa model</span><button class="copy" type="button">Salin</button></div>
+      <pre><code>def baseline(kalimat):
+    kata_terakhir = kalimat.split()[-1]
+    return peta[kata_terakhir]
+
+akurasi = sum(baseline(x) == y for x, y in uji) / len(uji)
+print(akurasi)   # 1.0</code></pre>
+    </div>
+    <p>Ketika baseline sederhana sudah sempurna, tidak ada ruang bagi model untuk menunjukkan keunggulan arsitektur. Perbandingan RNN, LSTM, dan GRU pada dataset ini karena itu <strong>tidak informatif</strong> untuk pertanyaan “model mana yang lebih baik memahami urutan?”</p>
+
+    <h3 id="ch10-2">10.2 Learning rate: cepat bukan berarti paham</h3>
+    <p>Eksperimen satu kalimat memperlihatkan efek learning rate yang sangat tajam. Semua model mulai dari bobot yang sama, dilatih 100 pembaruan pada satu pasangan “i love learning code” → “python”.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Loss dan peluang target setelah 100 pembaruan</caption>
+        <thead><tr><th>lr</th><th>Loss awal</th><th>Loss akhir</th><th>p(target) awal</th><th>p(target) akhir</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0,01</td><td class="num">1,3978</td><td class="num">0,5223</td><td class="num">0,2471</td><td class="num">0,5932</td></tr>
+          <tr><td class="num">0,1</td><td class="num">1,3978</td><td class="num">0,0306</td><td class="num">0,2471</td><td class="num">0,9698</td></tr>
+          <tr><td class="num">0,5</td><td class="num">1,3978</td><td class="num">0,0054</td><td class="num">0,2471</td><td class="num">0,9946</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Pada lr 0,5, model hampir pasti menjawab “python”. Tetapi ketika kalimat dibalik menjadi “pemrograman belajar sedang saya”, model tetap menjawab “python” dengan peluang 0,9651. Model tidak belajar bahwa “python” adalah jawaban untuk kalimat tertentu; ia belajar bahwa “python” adalah jawaban untuk <em>apa pun</em> yang diberikan.</p>
+    <div class="callout warn"><span class="co-label">Jebakan</span><p>Loss rendah pada satu contoh mengukur hafalan, bukan pemahaman. Untuk menguji pemahaman, ubah satu faktor yang seharusnya relevan dan lihat apakah keluaran ikut berubah.</p></div>
+
+    <h3 id="ch10-3">10.3 Ledakan dan hilangnya gradien</h3>
+    <p>Pada RNN sederhana, gradien setelah T langkah sebanding dengan <code>a^T</code>. Tabel berikut dihitung langsung dengan autograd dan cocok dengan hitungan tangan.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Norma gradien untuk tiga nilai a</caption>
+        <thead><tr><th>a</th><th>T = 5</th><th>T = 20</th><th>T = 50</th><th>Perilaku</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0,9</td><td class="num">0,5905</td><td class="num">0,1216</td><td class="num">0,0052</td><td>Menghilang</td></tr>
+          <tr><td class="num">1,0</td><td class="num">1,0000</td><td class="num">1,0000</td><td class="num">1,0000</td><td>Stabil</td></tr>
+          <tr><td class="num">1,1</td><td class="num">1,6105</td><td class="num">6,7275</td><td class="num">117,39</td><td>Meledak</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Perhatikan skala angkanya. Pada <code>a = 1,1</code>, gradien naik lebih dari 70 kali hanya dari 20 ke 50 langkah. Inilah alasan gradient clipping dipakai hampir di semua pelatihan RNN: ia tidak menghilangkan masalah, tetapi mencegah satu langkah merusak seluruh bobot.</p>
+
+    <h3 id="ch10-4">10.4 Sweep epoch: kapan model benar-benar konvergen?</h3>
+    <p>Karena 10, 30, dan 100 epoch sama-sama mencapai 100%, eksperimen diulang dengan 0, 1, 3, 5 epoch untuk melihat fase awal.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Akurasi uji menurut jumlah epoch</caption>
+        <thead><tr><th>Epoch</th><th>RNN</th><th>LSTM</th><th>GRU</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0 (acak)</td><td class="num">0,000</td><td class="num">0,083</td><td class="num">0,000</td></tr>
+          <tr><td class="num">1</td><td class="num">0,625</td><td class="num">0,250</td><td class="num">0,292</td></tr>
+          <tr><td class="num">3</td><td class="num">0,750</td><td class="num">0,750</td><td class="num">0,875</td></tr>
+          <tr><td class="num">5</td><td class="num">1,000</td><td class="num">0,958</td><td class="num">1,000</td></tr>
+          <tr><td class="num">10</td><td class="num">1,000</td><td class="num">1,000</td><td class="num">1,000</td></tr>
+          <tr><td class="num">30</td><td class="num">1,000</td><td class="num">1,000</td><td class="num">1,000</td></tr>
+          <tr><td class="num">100</td><td class="num">1,000</td><td class="num">1,000</td><td class="num">1,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Pola yang terlihat: RNN dan GRU belajar lebih cepat di epoch awal, LSTM paling lambat. Namun setelah 10 epoch, semuanya setara. Ini menunjukkan bahwa perbedaan arsitektur hanya terlihat pada <strong>rezim data dan tugas tertentu</strong>, bukan sebagai hukum umum.</p>
+    <div class="callout note"><span class="co-label">Catatan metodologis</span><p>Sweep epoch harus dibaca bersama kurva loss validasi. Akurasi uji yang naik terus bisa berarti model membaik, atau bisa berarti data uji terlalu mudah dan sudah “bocor” secara tidak sengaja lewat pemilihan hyperparameter.</p></div>
+
+    <h3 id="ch10-5">10.5 Perplexity: ukuran yang lebih halus</h3>
+    <p>Akurasi hanya melihat benar atau salah. Untuk model bahasa, <strong>perplexity</strong> mengukur seberapa “terkejut” model terhadap kata berikutnya. Semakin rendah, semakin baik.</p>
+    <p>Pada eksperimen RNN dengan dataset bAbI, perplexity turun dari <strong>25,07</strong> menjadi <strong>4,16</strong> setelah 30.000 iterasi. Penurunan ini terjadi bertahap, bukan mendadak, dan tetap tidak nol karena bahasa selalu punya ketidakpastian.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Arti kasar nilai perplexity</caption>
+        <thead><tr><th>Perplexity</th><th>Tafsiran</th></tr></thead>
+        <tbody>
+          <tr><td>≈ 25</td><td>Model hampir menebak acak di antara 25 kemungkinan</td></tr>
+          <tr><td>≈ 10</td><td>Sudah menangkap pola umum</td></tr>
+          <tr><td>≈ 4</td><td>Cukup yakin pada struktur kalimat sederhana</td></tr>
+          <tr><td>≈ 1</td><td>Hampir sempurna; biasanya hanya pada data yang sangat terbatas</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Perplexity tidak bisa dibandingkan langsung antarkosakata yang berbeda, karena nilainya bergantung pada ukuran kosakata. Ia berguna untuk membandingkan model pada tokenizer yang sama.</p>
+
+    <h3 id="ch10-6">10.6 Tiga pertanyaan sebelum percaya hasil</h3>
+    <ol class="steps">
+      <li><b>Apakah baseline sederhana sudah mencoba?</b>Jika aturan “kata terakhir” mencapai 100%, model kompleks tidak membuktikan apa pun.</li>
+      <li><b>Apakah hasil berubah ketika masukan diubah?</b>Jika tidak, model menghafal, bukan memahami.</li>
+      <li><b>Apakah metrik sesuai tugas?</b>Akurasi pada data timpang bisa menipu; perplexity tidak cocok untuk klasifikasi.</li>
+    </ol>
+    <div class="callout"><span class="co-label">Inti</span><p>Model “belajar” ketika keluarannya berubah secara masuk akal terhadap perubahan masukan yang relevan. Angka tinggi tanpa perubahan perilaku adalah hafalan, bukan pemahaman.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-11" data-part="Bagian II">
+  <div class="ch-head">
+    <div class="ch-num">Bab 11</div>
+    <h2 id="ch11">Membaca Transformer dengan Tangan</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Modul 6–7 · pendalaman</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Rumus attention terlihat ringkas: softmax(QKᵀ/√d_k)V. Tetapi angka di dalamnya jarang diperiksa. Bab ini menghitung satu baris attention secara manual, lalu menunjukkan apa yang berubah ketika causal mask dipasang.</p>
+
+    <h3 id="ch11-1">11.1 Data mainan</h3>
+    <p>Tiga token: “saya”, “sedang”, “belajar”. Setiap token diwakili vektor dua dimensi. Matriks <code>X</code> berukuran (3, 2). Bobot proyeksi juga dibuat sederhana agar bisa dihitung tanpa kalkulator.</p>
+    <div class="codeblock">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>proyeksi Q, K, V</span><button class="copy" type="button">Salin</button></div>
+      <pre><code>X = np.array([[1.0, 0.0],
+              [0.0, 1.0],
+              [1.0, 1.0]])
+
+W_Q = np.array([[1.0, 0.0], [0.0, 1.0]])
+W_K = np.array([[0.5, 0.0], [0.0, 0.5]])
+W_V = np.array([[1.0, 0.0], [0.0, 1.0]])
+
+Q, K, V = X @ W_Q, X @ W_K, X @ W_V
+d_k = 2
+scores = Q @ K.T / np.sqrt(d_k)
+weights = softmax(scores, axis=-1)
+Z = weights @ V</code></pre>
+    </div>
+
+    <h3 id="ch11-2">11.2 Satu baris, langkah demi langkah</h3>
+    <p>Ambil query kedua, yaitu token “sedang”. Skor mentahnya adalah dot product dengan setiap key. Setelah dibagi <code>√2 ≈ 1,4142</code>, skor menjadi lebih kecil. Softmax lalu mengubahnya menjadi bobot yang berjumlah 1.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Perhitungan baris kedua (query “sedang”)</caption>
+        <thead><tr><th>Key</th><th>Dot product</th><th>Setelah skala</th><th>Bobot softmax</th></tr></thead>
+        <tbody>
+          <tr><td>saya</td><td class="num">0,0000</td><td class="num">0,0000</td><td class="num">0,2051</td></tr>
+          <tr><td>sedang</td><td class="num">0,5000</td><td class="num">0,3536</td><td class="num">0,2110</td></tr>
+          <tr><td>belajar</td><td class="num">1,5000</td><td class="num">1,0607</td><td class="num">0,5840</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Keluaran baris ini adalah jumlah berbobot dari value:</p>
+    <p><code>Z₂ = 0,2051·[1,0] + 0,2110·[0,1] + 0,5840·[1,1] = [2,1297; 3,1797]</code></p>
+    <p>Perhatikan bahwa bobot tidak pernah nol. Softmax selalu memberi massa probabilitas ke semua posisi, sekecil apa pun. Inilah sebabnya attention disebut “melihat semua tempat sekaligus”, berbeda dari RNN yang harus melewati rantai.</p>
+    <div class="callout def"><span class="co-label">Definisi</span><p><strong>Query</strong> adalah pertanyaan yang diajukan satu posisi. <strong>Key</strong> adalah “label” yang ditawarkan setiap posisi. <strong>Value</strong> adalah isi yang diambil jika key cocok dengan query.</p></div>
+
+    <h3 id="ch11-3">11.3 Causal mask: melarang masa depan</h3>
+    <p>Pada decoder, posisi ke-i tidak boleh melihat posisi setelah i. Caranya: sebelum softmax, skor untuk posisi masa depan diisi negatif tak hingga. Setelah softmax, nilainya menjadi nol.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Perubahan bobot karena causal mask</caption>
+        <thead><tr><th>Baris</th><th>Tanpa mask</th><th>Dengan mask</th></tr></thead>
+        <tbody>
+          <tr><td>Token 1 (“saya”)</td><td>0,31 · 0,33 · 0,36</td><td>1,00 · 0,00 · 0,00</td></tr>
+          <tr><td>Token 2 (“sedang”)</td><td>0,21 · 0,21 · 0,58</td><td>0,49 · 0,51 · 0,00</td></tr>
+          <tr><td>Token 3 (“belajar”)</td><td>0,25 · 0,26 · 0,49</td><td>0,31 · 0,32 · 0,37</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Baris pertama menjadi <code>[1, 0, 0]</code> karena token pertama hanya boleh melihat dirinya sendiri. Baris ketiga tetap penuh karena token terakhir boleh melihat semua posisi sebelumnya. Bentuk matriksnya menjadi segitiga bawah.</p>
+    <p>Yang penting: masking dilakukan <strong>sebelum</strong> softmax. Jika diterapkan sesudahnya, bobot tidak akan berjumlah 1 lagi dan keluaran menjadi tidak valid.</p>
+
+    <h3 id="ch11-4">11.4 Residual dan LayerNorm dalam satu blok</h3>
+    <p>Setelah attention, hasilnya ditambahkan ke masukan awal. Pada data mainan, <code>X + Z</code> menghasilkan:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Token</th><th>X</th><th>Z</th><th>X + Z</th></tr></thead>
+        <tbody>
+          <tr><td>saya</td><td>[1, 0]</td><td>[0,92; 0,92]</td><td>[1,92; 0,92]</td></tr>
+          <tr><td>sedang</td><td>[0, 1]</td><td>[2,13; 3,18]</td><td>[2,13; 4,18]</td></tr>
+          <tr><td>belajar</td><td>[1, 1]</td><td>[1,92; 1,92]</td><td>[2,92; 2,92]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>LayerNorm lalu menormalkan setiap baris agar rata-rata nol dan simpangan baku satu. Setelah normalisasi, nilai menjadi sekitar ±1. FFN dengan dua neuron tersembunyi mengubahnya lagi, lalu residual kedua dan LayerNorm menutup blok.</p>
+    <div class="callout note"><span class="co-label">Catatan</span><p>Angka di atas berasal dari data mainan dengan bobot yang ditentukan sendiri, bukan model terlatih. Tujuannya memahami mekanisme, bukan mengukur kualitas.</p></div>
+
+    <h3 id="ch11-5">11.5 Mengapa hitungan manual berguna</h3>
+    <ul>
+      <li><strong>Memeriksa implementasi.</strong> Jika hasil library berbeda jauh dari hitungan tangan pada data yang sama, ada bug atau perbedaan konvensi.</li>
+      <li><strong>Memahami skala.</strong> Penskalaan <code>√d_k</code> terasa abstrak sampai terlihat bahwa tanpa itu softmax menjadi terlalu tajam.</li>
+      <li><strong>Melihat mask.</strong> Causal mask bukan detail kosmetik; ia mengubah bobot secara drastis di baris awal.</li>
+    </ul>
+    <div class="callout"><span class="co-label">Inti</span><p>Attention adalah rata-rata berbobot yang bobotnya dihitung dari kecocokan query–key. Penskalaan mengatur ketajaman, mask mengatur siapa boleh dilihat, dan softmax memastikan bobot berjumlah satu.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-12" data-part="Bagian II">
+  <div class="ch-head">
+    <div class="ch-num">Bab 12</div>
+    <h2 id="ch12">Evaluasi yang Jujur</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Jembatan ke proyek</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Bab ini adalah daftar periksa. Isinya bukan teori baru, melainkan kebiasaan yang membedakan laporan yang bisa dipercaya dari laporan yang hanya terdengar meyakinkan.</p>
+
+    <h3 id="ch12-1">12.1 Tujuh pertanyaan wajib</h3>
+    <ol class="steps">
+      <li><b>Apakah data uji benar-benar tidak terlihat?</b>Periksa duplikat antarsplit, bukan hanya nama berkasnya.</li>
+      <li><b>Apakah baseline sudah dijalankan?</b>Mayoritas kelas, aturan sederhana, dan model linear adalah pembanding minimum.</li>
+      <li><b>Apakah metrik sesuai distribusi kelas?</b>Akurasi pada data timpang bisa tinggi meski kelas minoritas diabaikan.</li>
+      <li><b>Apakah hasil stabil di beberapa seed?</b>Satu angka tanpa variasi sulit ditafsirkan.</li>
+      <li><b>Apakah perbedaan signifikan secara statistik?</b>Selisih 1–2 poin bisa berasal dari kebetulan.</li>
+      <li><b>Apakah kesalahan dibaca, bukan hanya dihitung?</b>Confusion matrix dan contoh salah memberi informasi yang tidak dimiliki satu angka.</li>
+      <li><b>Apakah keterbatasan ditulis?</b>Laporan tanpa keterbatasan biasanya belum cukup jujur.</li>
+    </ol>
+
+    <h3 id="ch12-2">12.2 Metrik dan kapan dipakai</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Pemilihan metrik</caption>
+        <thead><tr><th>Metrik</th><th>Mengukur</th><th>Kapan cocok</th><th>Jebakan</th></tr></thead>
+        <tbody>
+          <tr><td>Accuracy</td><td>Proporsi prediksi benar</td><td>Kelas seimbang</td><td>Menipu pada data timpang</td></tr>
+          <tr><td>Precision</td><td>Dari yang diprediksi positif, berapa yang benar</td><td>Biaya false positive tinggi</td><td>Bisa tinggi dengan recall rendah</td></tr>
+          <tr><td>Recall</td><td>Dari yang benar-benar positif, berapa yang tertangkap</td><td>Biaya false negative tinggi</td><td>Bisa tinggi dengan banyak prediksi positif</td></tr>
+          <tr><td>F1</td><td>Rata-rata harmonik precision dan recall</td><td>Butuh keseimbangan</td><td>Menyembunyikan distribusi kelas</td></tr>
+          <tr><td>F1 makro</td><td>F1 dirata-rata per kelas</td><td>Kelas minoritas penting</td><td>Sangat sensitif pada kelas langka</td></tr>
+          <tr><td>ROC-AUC</td><td>Kemampuan memeringkat</td><td>Membandingkan skor, bukan label</td><td>Tidak mencerminkan kalibrasi</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="ch12-3">12.3 Signifikansi: McNemar untuk dua model</h3>
+    <p>Ketika dua model diuji pada data uji yang sama, perbandingan yang tepat bukan sekadar selisih akurasi. McNemar memeriksa pasangan prediksi yang <strong>berbeda</strong>:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Model B benar</th><th>Model B salah</th></tr></thead>
+        <tbody>
+          <tr><th>Model A benar</th><td>a</td><td>b</td></tr>
+          <tr><th>Model A salah</th><td>c</td><td>d</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Yang diuji adalah apakah <code>b</code> dan <code>c</code> cukup tidak seimbang. Jika <code>b</code> dan <code>c</code> hampir sama, perbedaan akurasi bisa jadi hanya kebetulan. Uji ini dipakai di Bab 17 untuk membandingkan model utama dengan SiEBERT.</p>
+
+    <h3 id="ch12-4">12.4 Interval kepercayaan dan variasi seed</h3>
+    <p>Satu angka akurasi adalah titik, bukan rentang. Dengan 544 data uji, interval kepercayaan 95% untuk akurasi sekitar 0,89 memiliki lebar kira-kira ±0,026. Artinya dua model dengan akurasi 0,89 dan 0,90 belum tentu berbeda secara nyata.</p>
+    <p>Karena itu, pelatihan diulang dengan beberapa seed. Jika hasil bergeser lebih besar daripada selisih antarmodel, kesimpulan “model A lebih baik” perlu ditulis lebih hati-hati.</p>
+    <div class="callout warn"><span class="co-label">Peringatan</span><p>Memilih model berdasarkan data uji, lalu melaporkan skor uji yang sama, adalah bentuk kebocoran. Data uji hanya boleh dipakai sekali, setelah semua keputusan dibuat.</p></div>
+
+    <h3 id="ch12-5">12.5 Membaca confusion matrix</h3>
+    <p>Confusion matrix menunjukkan pola kesalahan, bukan hanya jumlahnya. Pada proyek Bagian III, kesalahan terbesar adalah negatif yang diprediksi positif. Itu memberi petunjuk: model lebih sering “tertipu” oleh pujian di awal ulasan daripada salah membaca kritik.</p>
+    <p>Angka saja tidak cukup. Dua model dengan akurasi sama bisa punya pola kesalahan yang sangat berbeda, dan pola itu menentukan apakah model layak dipakai.</p>
+
+    <h3 id="ch12-6">12.6 Menulis hasil dengan jujur</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Kalimat yang perlu dihindari dan versi yang lebih tepat</caption>
+        <thead><tr><th>Hindari</th><th>Lebih tepat</th></tr></thead>
+        <tbody>
+          <tr><td>“Model kami sangat akurat.”</td><td>“Model mencapai akurasi 0,917 pada 544 data uji, dengan F1 makro 0,904.”</td></tr>
+          <tr><td>“Model A lebih baik dari model B.”</td><td>“Model A unggul 4,4 poin akurasi; McNemar memberi p = 0,018.”</td></tr>
+          <tr><td>“Hasil ini membuktikan Transformer unggul.”</td><td>“Pada dataset ini dan konfigurasi ini, Transformer kecil mengungguli baseline linear.”</td></tr>
+          <tr><td>“Tidak ada masalah.”</td><td>“Keterbatasan utama: ulasan panjang dipotong, dan kelas negatif lebih sedikit.”</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><span class="co-label">Inti</span><p>Evaluasi yang jujur bukan evaluasi yang merendahkan hasil sendiri. Ia evaluasi yang menyebut angka, pembanding, ketidakpastian, dan batas sekaligus.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-13" data-part="Bagian II">
+  <div class="ch-head">
+    <div class="ch-num">Bab 13</div>
+    <h2 id="ch13">Refleksi: dari Modul ke Proyek</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Penutup Bagian II</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Jika Bagian I adalah daftar alat dan Bagian II adalah daftar kecurigaan, Bab 13 menyatukan keduanya menjadi satu kebiasaan kerja.</p>
+
+    <h3 id="ch13-1">13.1 Tiga perubahan cara berpikir</h3>
+    <p><strong>Pertama, dari “apakah kode berjalan?” ke “apakah keluarannya masuk akal?”</strong> Model Inggris pada teks Indonesia berjalan tanpa error, tetapi 32 dari 41 token salah label. Kode yang selesai bukan bukti pekerjaan selesai.</p>
+    <p><strong>Kedua, dari “berapa akurasinya?” ke “dibandingkan dengan apa?”</strong> Akurasi 100% pada dataset mainan tidak berarti apa-apa ketika aturan “kata terakhir” juga 100%. Angka selalu butuh pembanding.</p>
+    <p><strong>Ketiga, dari “model mana yang terbaik?” ke “untuk tugas apa, dengan batas apa?”</strong> LSTM lebih rumit dari RNN, tetapi pada tugas sederhana ia lebih lambat dan tidak lebih akurat. Pilihan model adalah keputusan teknik, bukan perlombaan gengsi.</p>
+
+    <h3 id="ch13-2">13.2 Yang paling sering salah dipahami</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Anggapan</th><th>Kenyataan di ebook ini</th></tr></thead>
+        <tbody>
+          <tr><td>Model lebih besar selalu lebih baik</td><td>Pada tugas mainan, RNN menyamai LSTM dengan parameter jauh lebih sedikit</td></tr>
+          <tr><td>Skor tinggi berarti jawaban benar</td><td>QA memberi 0,439 untuk jawaban yang tidak ada di teks</td></tr>
+          <tr><td>Akurasi tinggi berarti model paham</td><td>Model satu kalimat menghafal “python” untuk semua masukan</td></tr>
+          <tr><td>Stopword removal selalu membantu</td><td>Menghapus “tidak” membalik makna sentimen</td></tr>
+          <tr><td>Attention selalu lebih baik dari RNN</td><td>Attention butuh positional encoding; tanpa itu urutan hilang</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="ch13-3">13.3 Menuju proyek nyata</h3>
+    <p>Semua bekal ini bertemu di Bagian III. Proyek klasifikasi sentimen ulasan film <em>Oppenheimer</em> memakai Transformer, tetapi bukan karena Transformer sedang populer. Ia dipilih karena teks ulasan panjang, berbahasa Inggris, dan butuh pemahaman konteks yang tidak bisa ditangkap bag-of-words.</p>
+    <p>Namun proyek itu juga menghadapi semua masalah yang dibahas di Bagian II: data timpang, ulasan panjang yang harus dipotong, baseline yang harus dikalahkan, dan perbedaan yang harus diuji signifikansinya. Bab-bab berikutnya menunjukkan bagaimana masalah itu ditangani — dan di mana penanganannya masih belum sempurna.</p>
+    <div class="callout"><span class="co-label">Inti</span><p>NLP yang baik bergerak dari representasi ke pemodelan, lalu ke evaluasi. Tanpa tahap ketiga, dua tahap pertama hanya menghasilkan angka yang terdengar meyakinkan.</p></div>
+  </div>
+</section>
+
+
+<section id="bagian-3" data-part="Bagian III">
+  <div class="part-intro">
+    <p class="part-label">Bagian III · Proyek Akhir</p>
+    <h1>Membaca sentimen ulasan <em>Oppenheimer</em></h1>
+    <p>Tujuh bab terakhir adalah laporan proyek: dari rumusan masalah, data, metodologi, hasil, analisis kesalahan, sampai kontribusi dan cara mengulanginya. Semua angka berasal dari notebook proyek akhir yang dijalankan pada Tesla T4.</p>
+  </div>
+</section>
+
+<section class="chapter" id="ch-14" data-part="Bagian III">
+  <div class="ch-head">
+    <div class="ch-num">Bab 14</div>
+    <h2 id="ch14">Ringkasan Masalah</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Proyek UAS</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Film <em>Oppenheimer</em> memicu diskusi yang tajam: sebagian penonton memuji ambisi naratifnya, sebagian lain mengeluh tentang durasi dan tempo. Pertanyaannya sederhana, tetapi tidak mudah dijawab mesin: bisakah model membedakan ulasan positif dari negatif, dan seberapa jauh kita boleh percaya pada jawabannya?</p>
+
+    <h3 id="ch14-1">14.1 Konteks</h3>
+    <p>Ulasan film adalah teks pendek yang padat makna. Satu paragraf bisa memuat pujian dan kritik sekaligus, memakai sarkasme, atau membandingkan film dengan karya lain. Model sentimen sederhana sering tertipu oleh kata kunci di awal dan mengabaikan pembalikan makna di akhir.</p>
+    <p>Proyek ini memakai ulasan berbahasa Inggris karena ketersediaan model pra-latih yang matang. Dataset dikumpulkan dari ulasan pengguna, lalu dibersihkan dan dilabeli berdasarkan polaritas keseluruhan.</p>
+
+    <h3 id="ch14-2">14.2 Pertanyaan penelitian</h3>
+    <ol class="steps">
+      <li><b>Seberapa baik model Transformer kecil mengklasifikasikan sentimen ulasan <em>Oppenheimer</em>?</b>Diukur dengan akurasi, precision, recall, F1, dan ROC-AUC pada data uji yang tidak terlihat.</li>
+      <li><b>Apakah model yang dilatih ulang mengalahkan model siap pakai?</b>Dibandingkan dengan DistilBERT-SST-2 dan SiEBERT yang tidak dilatih pada dataset ini.</li>
+      <li><b>Apakah penanganan ulasan panjang membantu?</b>Dibandingkan strategi <em>head</em> (potong awal) dan <em>head+tail</em> (awal + akhir).</li>
+      <li><b>Apakah perbedaan antarmodel signifikan?</b>Diuji dengan McNemar, bukan hanya selisih angka.</li>
+    </ol>
+
+    <h3 id="ch14-3">14.3 Mengapa masalah ini layak dikerjakan</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Alasan</th><th>Penjelasan</th></tr></thead>
+        <tbody>
+          <tr><td>Praktis</td><td>Studio dan distributor butuh ringkasan reaksi penonton dalam skala besar.</td></tr>
+          <tr><td>Metodologis</td><td>Ulasan panjang menguji batas panjang konteks Transformer.</td></tr>
+          <tr><td>Kritis</td><td>Model siap pakai sering dianggap “cukup baik”; proyek ini menguji klaim itu.</td></tr>
+          <tr><td>Etis</td><td>Sentimen otomatis bisa bias terhadap kelompok penonton tertentu jika data tidak seimbang.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="ch14-4">14.4 Batas proyek</h3>
+    <p>Proyek ini adalah klasifikasi biner, bukan analisis aspek. Ia tidak membedakan sentimen terhadap akting, sutradara, atau musik secara terpisah. Ia juga tidak menangani sarkasme secara khusus, dan tidak mengukur kalibrasi probabilitas secara mendalam.</p>
+    <div class="callout note"><span class="co-label">Catatan</span><p>Label dibuat dari polaritas keseluruhan ulasan. Ulasan campuran — misalnya memuji akting tetapi mengkritik tempo — dilabeli berdasarkan kesan dominan. Ini keputusan desain yang membawa noise, dan diakui di Bab 19.</p></div>
+    <div class="callout"><span class="co-label">Inti</span><p>Pertanyaan proyek bukan “model mana yang paling tinggi akurasinya”, tetapi “seberapa jauh model bisa dipercaya, dan pada kondisi apa ia gagal”.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-15" data-part="Bagian III">
+  <div class="ch-head">
+    <div class="ch-num">Bab 15</div>
+    <h2 id="ch15">Data dan EDA</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Proyek UAS</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Sebelum satu baris model ditulis, data harus dihitung, digambar, dan dicurigai. Bab ini menunjukkan perjalanan dari 4.591 baris mentah menjadi 3.624 ulasan berlabel, lalu mengukur seberapa panjang teksnya.</p>
+
+    <h3 id="ch15-1">15.1 Penyaringan data</h3>
+    <div class="metrics">
+      <div class="metric"><div class="v">4.591</div><div class="k">baris mentah</div></div>
+      <div class="metric"><div class="v">3.641</div><div class="k">setelah dropna</div></div>
+      <div class="metric"><div class="v">3.624</div><div class="k">berlabel</div></div>
+      <div class="metric"><div class="v">17</div><div class="k">dibuang</div></div>
+    </div>
+    <p>Dari 4.591 baris, 950 baris dibuang karena teks kosong. Sisanya 3.641. Setelah label yang tidak valid atau duplikat dibersihkan, tersisa 3.624 ulasan: <strong>2.517 positif</strong> dan <strong>1.107 negatif</strong>.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Distribusi kelas akhir</caption>
+        <thead><tr><th>Kelas</th><th>Jumlah</th><th>Proporsi</th></tr></thead>
+        <tbody>
+          <tr><td>Positif</td><td class="num">2.517</td><td class="num">0,695</td></tr>
+          <tr><td>Negatif</td><td class="num">1.107</td><td class="num">0,305</td></tr>
+          <tr><td><strong>Total</strong></td><td class="num"><strong>3.624</strong></td><td class="num">1,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Rasio positif terhadap negatif sekitar 2,27 : 1. Ini tidak ekstrem, tetapi cukup timpang untuk membuat akurasi menipu: model yang selalu menebak “positif” sudah mendapat akurasi 0,695.</p>
+
+    <h3 id="ch15-2">15.2 Pembagian data</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Split stratified 70/15/15</caption>
+        <thead><tr><th>Split</th><th>Jumlah</th><th>Proporsi</th><th>Fungsi</th></tr></thead>
+        <tbody>
+          <tr><td>Latih</td><td class="num">2.536</td><td class="num">0,70</td><td>Memperbarui bobot</td></tr>
+          <tr><td>Validasi</td><td class="num">544</td><td class="num">0,15</td><td>Memilih checkpoint dan hyperparameter</td></tr>
+          <tr><td>Uji</td><td class="num">544</td><td class="num">0,15</td><td>Dipakai sekali di akhir</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Pembagian dilakukan dengan stratifikasi agar proporsi kelas terjaga di setiap split. Pemeriksaan duplikat dilakukan pada teks yang sudah dinormalisasi, dan tidak ditemukan kebocoran antarsplit.</p>
+
+    <h3 id="ch15-3">15.3 Panjang ulasan</h3>
+    <p>Tokenizer <code>roberta-base</code> dipakai untuk menghitung jumlah token. Hasilnya menunjukkan ekor panjang yang serius.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Statistik panjang token</caption>
+        <thead><tr><th>Statistik</th><th>Token</th></tr></thead>
+        <tbody>
+          <tr><td>Median</td><td class="num">182</td></tr>
+          <tr><td>Persentil 90</td><td class="num">484</td></tr>
+          <tr><td>Persentil 99</td><td class="num">1.116</td></tr>
+          <tr><td>Maksimum</td><td class="num">1.988</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Dengan batas 512 token, <strong>324 ulasan (8,9%)</strong> terpotong. Ini bukan angka kecil. Hampir satu dari sebelas ulasan kehilangan sebagian isinya, dan bagian yang hilang sering justru kesimpulan di akhir — tempat penulis biasanya menegaskan penilaian.</p>
+    <div class="callout warn"><span class="co-label">Peringatan</span><p>Truncation bukan detail teknis netral. Jika ulasan panjang cenderung negatif atau cenderung memuat nuansa, memotongnya bisa menggeser distribusi data uji secara sistematis.</p></div>
+
+    <h3 id="ch15-4">15.4 Apa yang terlihat dari contoh</h3>
+    <p>Beberapa pola muncul saat membaca sampel:</p>
+    <ul>
+      <li><strong>Pujian di awal, kritik di akhir.</strong> “The performances are phenomenal… but the three-hour runtime is exhausting.”</li>
+      <li><strong>Kritik yang disamarkan.</strong> “A masterpiece, if you enjoy watching men stare at maps.”</li>
+      <li><strong>Perbandingan.</strong> Ulasan sering merujuk pada film Nolan sebelumnya, yang bisa menambah atau mengurangi sentimen tanpa kata sentimen eksplisit.</li>
+      <li><strong>Spam dan spoiler.</strong> Sebagian ulasan sangat pendek dan tidak informatif.</li>
+    </ul>
+    <p>Pola ini menjelaskan mengapa model bag-of-words punya batas: kata “masterpiece” muncul di ulasan positif dan sarkastis. Konteks dan urutan menentukan makna.</p>
+
+    <h3 id="ch15-5">15.5 Keputusan EDA</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Temuan</th><th>Keputusan</th></tr></thead>
+        <tbody>
+          <tr><td>Kelas timpang 69,5 : 30,5</td><td>Pakai class weight dan laporkan F1 makro, bukan hanya akurasi</td></tr>
+          <tr><td>8,9% ulasan lebih dari 512 token</td><td>Bandingkan strategi head dan head+tail</td></tr>
+          <tr><td>Tidak ada duplikat antarsplit</td><td>Lanjut tanpa deduplikasi tambahan</td></tr>
+          <tr><td>Ulasan campuran</td><td>Akui noise label di keterbatasan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><span class="co-label">Inti</span><p>EDA bukan grafik pajangan. Ia menghasilkan keputusan: metrik apa yang dipakai, bagaimana kelas timpang ditangani, dan bagaimana teks panjang dipotong.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-16" data-part="Bagian III">
+  <div class="ch-head">
+    <div class="ch-num">Bab 16</div>
+    <h2 id="ch16">Metodologi</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Proyek UAS</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Eksperimen yang adil membutuhkan pembanding yang jujur, konfigurasi yang sama untuk semua model, dan aturan main yang tidak berubah di tengah jalan. Bab ini menjelaskan sembilan model yang diuji dan mengapa masing-masing ada.</p>
+
+    <h3 id="ch16-1">16.1 Sembilan model, tiga keluarga</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Daftar model dan perannya</caption>
+        <thead><tr><th>Keluarga</th><th>Model</th><th>Peran</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="1">Baseline</td><td>Majority class</td><td>Batas bawah; selalu menebak positif</td></tr>
+          <tr><td rowspan="2">Klasik</td><td>TF-IDF + Logistic Regression</td><td>Pembanding linear yang kuat</td></tr>
+          <tr><td>TF-IDF + SVM</td><td>Pembanding linear alternatif</td></tr>
+          <tr><td rowspan="2">Siap pakai</td><td>DistilBERT-SST-2</td><td>Model sentimen umum, tanpa fine-tuning</td></tr>
+          <tr><td>SiEBERT</td><td>Model sentimen yang lebih besar, tanpa fine-tuning</td></tr>
+          <tr><td rowspan="4">Fine-tuned</td><td>DistilBERT head</td><td>Potong 512 token pertama</td></tr>
+          <tr><td>DistilBERT head+tail</td><td>256 awal + 256 akhir</td></tr>
+          <tr><td>RoBERTa head</td><td>Potong 512 token pertama</td></tr>
+          <tr><td>RoBERTa head+tail</td><td>256 awal + 256 akhir</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Setiap keluarga menjawab pertanyaan berbeda. Baseline menjawab “apakah model benar-benar belajar?”. Model klasik menjawab “apakah Transformer layak untuk data ini?”. Model siap pakai menjawab “apakah fine-tuning perlu?”. Empat model fine-tuned menjawab “arsitektur dan strategi potong mana yang lebih baik?”.</p>
+
+    <h3 id="ch16-2">16.2 Konfigurasi fine-tuning</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pengaturan</th><th>Nilai</th></tr></thead>
+        <tbody>
+          <tr><td>Learning rate</td><td>2×10⁻⁵</td></tr>
+          <tr><td>Batch size</td><td>8, dengan gradient accumulation 2 (efektif 16)</td></tr>
+          <tr><td>Epoch</td><td>5</td></tr>
+          <tr><td>Weight decay</td><td>0,01</td></tr>
+          <tr><td>Warmup</td><td>10% langkah</td></tr>
+          <tr><td>Presisi</td><td>fp16</td></tr>
+          <tr><td>Group by length</td><td>Aktif, untuk efisiensi padding</td></tr>
+          <tr><td>Seed</td><td>42, 43, 44</td></tr>
+          <tr><td>Total run</td><td>12 (4 konfigurasi × 3 seed)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Class weight dihitung dari distribusi latih: negatif <strong>1,636</strong> dan positif <strong>0,72</strong>. Tujuannya agar kesalahan pada kelas minoritas lebih “mahal”, sehingga model tidak mengabaikannya.</p>
+    <div class="callout def"><span class="co-label">Definisi</span><p><strong>Gradient accumulation</strong> menjumlahkan gradien dari beberapa batch kecil sebelum memperbarui bobot. Hasilnya menyerupai batch besar tanpa membutuhkan memori besar.</p></div>
+
+    <h3 id="ch16-3">16.3 Strategi head dan head+tail</h3>
+    <p>Model Transformer punya batas panjang konteks. Untuk ulasan yang lebih panjang, ada dua strategi:</p>
+    <ul>
+      <li><strong>Head:</strong> ambil 512 token pertama. Cepat, tetapi membuang akhir ulasan.</li>
+      <li><strong>Head+tail:</strong> ambil 256 token pertama dan 256 token terakhir. Menjaga pembuka dan penutup, tetapi membuang tengah.</li>
+    </ul>
+    <p>Keduanya punya kelemahan. Head cocok jika penilaian muncul di awal; head+tail cocok jika kesimpulan ada di akhir. Perbandingan keduanya di Bab 17 menunjukkan bahwa tidak ada strategi yang menang di semua model.</p>
+
+    <h3 id="ch16-4">16.4 Prosedur evaluasi</h3>
+    <ol class="steps">
+      <li><b>Latih pada data latih</b>Gunakan validasi untuk memilih checkpoint terbaik berdasarkan F1 makro.</li>
+      <li><b>Pilih checkpoint</b>Ambil epoch dengan F1 validasi tertinggi, bukan epoch terakhir.</li>
+      <li><b>Uji sekali</b>Jalankan pada 544 data uji, hitung lima metrik.</li>
+      <li><b>Ulangi tiga seed</b>Laporkan rata-rata dan simpangan baku.</li>
+      <li><b>Uji signifikansi</b>Bandingkan model utama dengan SiEBERT memakai McNemar.</li>
+      <li><b>Analisis kesalahan</b>Baca 59 prediksi salah, kelompokkan polanya.</li>
+    </ol>
+    <div class="callout note"><span class="co-label">Catatan</span><p>Model siap pakai (DistilBERT-SST-2 dan SiEBERT) dievaluasi tanpa fine-tuning pada dataset ini. Mereka berfungsi sebagai pembanding “tanpa pelatihan tambahan”, bukan sebagai model yang dilatih dengan protokol yang sama.</p></div>
+
+    <h3 id="ch16-5">16.5 Lingkungan eksperimen</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Komponen</th><th>Versi</th></tr></thead>
+        <tbody>
+          <tr><td>Python</td><td>3.13.16</td></tr>
+          <tr><td>PyTorch</td><td>2.11.0+cu130</td></tr>
+          <tr><td>Transformers</td><td>4.48.3</td></tr>
+          <tr><td>Datasets</td><td>3.2.0</td></tr>
+          <tr><td>Accelerate</td><td>1.3.0</td></tr>
+          <tr><td>scikit-learn</td><td>1.6.1</td></tr>
+          <tr><td>GPU</td><td>Tesla T4</td></tr>
+          <tr><td>Seed dasar</td><td>42</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><span class="co-label">Inti</span><p>Metodologi yang baik membuat pembaca bisa membayangkan mengulang eksperimen tanpa bertanya “sebenarnya apa yang dilakukan?”. Konfigurasi, split, dan aturan pemilihan checkpoint harus ditulis sebelum hasilnya diketahui.</p></div>
+  </div>
+</section>
+
+
+<section class="chapter" id="ch-17" data-part="Bagian III">
+  <div class="ch-head">
+    <div class="ch-num">Bab 17</div>
+    <h2 id="ch17">Hasil dan Evaluasi</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Proyek UAS</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Sembilan model, satu data uji, 544 ulasan. Bab ini menyajikan hasil lengkap, lalu menguji apakah perbedaan yang terlihat memang nyata atau hanya kebetulan statistik.</p>
+
+    <h3 id="ch17-1">17.1 Hasil pada data uji</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Kinerja pada 544 data uji (Acc = akurasi, P = precision, R = recall, F1 = F1 makro, AUC = ROC-AUC)</caption>
+        <thead><tr><th>Model</th><th class="num">Acc</th><th class="num">P</th><th class="num">R</th><th class="num">F1</th><th class="num">AUC</th></tr></thead>
+        <tbody>
+          <tr><td>Majority class</td><td class="num">0,695</td><td class="num">0,347</td><td class="num">0,500</td><td class="num">0,410</td><td class="num">0,500</td></tr>
+          <tr><td>TF-IDF + LogReg</td><td class="num">0,864</td><td class="num">0,843</td><td class="num">0,831</td><td class="num">0,837</td><td class="num">0,937</td></tr>
+          <tr><td>TF-IDF + SVM</td><td class="num">0,868</td><td class="num">0,851</td><td class="num">0,830</td><td class="num">0,839</td><td class="num">0,936</td></tr>
+          <tr><td>DistilBERT-SST-2</td><td class="num">0,873</td><td class="num">0,846</td><td class="num">0,883</td><td class="num">0,859</td><td class="num">0,932</td></tr>
+          <tr><td><strong>SiEBERT</strong></td><td class="num"><strong>0,917</strong></td><td class="num"><strong>0,898</strong></td><td class="num"><strong>0,912</strong></td><td class="num"><strong>0,904</strong></td><td class="num"><strong>0,972</strong></td></tr>
+          <tr><td>DistilBERT head</td><td class="num">0,881</td><td class="num">0,857</td><td class="num">0,867</td><td class="num">0,861</td><td class="num">0,942</td></tr>
+          <tr><td>DistilBERT head+tail</td><td class="num">0,879</td><td class="num">0,855</td><td class="num">0,867</td><td class="num">0,860</td><td class="num">0,943</td></tr>
+          <tr><td>RoBERTa head</td><td class="num">0,908</td><td class="num">0,889</td><td class="num">0,901</td><td class="num">0,894</td><td class="num">0,970</td></tr>
+          <tr><td>RoBERTa head+tail</td><td class="num">0,903</td><td class="num">0,883</td><td class="num">0,893</td><td class="num">0,887</td><td class="num">0,968</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bars" role="img" aria-label="Perbandingan akurasi model">
+      <div class="bar-row"><span class="bar-label">Majority</span><span class="bar-track"><i class="bar-fill" style="--v:69.5%"></i></span><span class="bar-val">0,695</span></div>
+      <div class="bar-row"><span class="bar-label">TF-IDF LogReg</span><span class="bar-track"><i class="bar-fill" style="--v:86.4%"></i></span><span class="bar-val">0,864</span></div>
+      <div class="bar-row"><span class="bar-label">TF-IDF SVM</span><span class="bar-track"><i class="bar-fill" style="--v:86.8%"></i></span><span class="bar-val">0,868</span></div>
+      <div class="bar-row"><span class="bar-label">Distil-SST-2</span><span class="bar-track"><i class="bar-fill" style="--v:87.3%"></i></span><span class="bar-val">0,873</span></div>
+      <div class="bar-row"><span class="bar-label">SiEBERT</span><span class="bar-track"><i class="bar-fill acc" style="--v:91.7%"></i></span><span class="bar-val">0,917</span></div>
+      <div class="bar-row"><span class="bar-label">Distil head</span><span class="bar-track"><i class="bar-fill" style="--v:88.1%"></i></span><span class="bar-val">0,881</span></div>
+      <div class="bar-row"><span class="bar-label">Distil head+tail</span><span class="bar-track"><i class="bar-fill" style="--v:87.9%"></i></span><span class="bar-val">0,879</span></div>
+      <div class="bar-row"><span class="bar-label">RoBERTa head</span><span class="bar-track"><i class="bar-fill" style="--v:90.8%"></i></span><span class="bar-val">0,908</span></div>
+      <div class="bar-row"><span class="bar-label">RoBERTa head+tail</span><span class="bar-track"><i class="bar-fill" style="--v:90.3%"></i></span><span class="bar-val">0,903</span></div>
+    </div>
+
+    <h3 id="ch17-2">17.2 Empat hal yang langsung terlihat</h3>
+    <p><strong>Pertama, baseline linear sudah kuat.</strong> TF-IDF dengan regresi logistik mencapai akurasi 0,864 dan F1 0,837. Ini jauh di atas baseline mayoritas, tetapi masih di bawah Transformer yang dilatih ulang.</p>
+    <p><strong>Kedua, model siap pakai bisa mengalahkan model yang dilatih ulang.</strong> SiEBERT, tanpa satu pun langkah fine-tuning pada dataset ini, mencapai akurasi 0,917 — lebih tinggi dari semua model fine-tuned. Ini hasil yang berlawanan dengan dugaan awal.</p>
+    <p><strong>Ketiga, arsitektur lebih besar membantu.</strong> RoBERTa (0,908) mengungguli DistilBERT (0,881) pada strategi potong yang sama. Selisih 2,7 poin cukup konsisten.</p>
+    <p><strong>Keempat, head+tail tidak selalu lebih baik.</strong> Pada DistilBERT, head dan head+tail hampir identik. Pada RoBERTa, head justru sedikit lebih tinggi. Strategi “jaga awal dan akhir” tidak otomatis menang.</p>
+    <div class="callout warn"><span class="co-label">Hasil mengejutkan</span><p>Model yang tidak dilatih pada dataset ini (SiEBERT) mengungguli model yang dilatih khusus. Dugaan paling masuk akal: dataset latih 2.536 ulasan terlalu kecil untuk mengalahkan model sentimen yang sudah dilatih pada data jauh lebih besar dan beragam.</p></div>
+
+    <h3 id="ch17-3">17.3 Validasi: memilih checkpoint</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Kinerja pada data validasi (544 ulasan)</caption>
+        <thead><tr><th>Model</th><th class="num">Acc</th><th class="num">P</th><th class="num">R</th><th class="num">F1</th></tr></thead>
+        <tbody>
+          <tr><td>DistilBERT head</td><td class="num">0,915</td><td class="num">0,898</td><td class="num">0,903</td><td class="num">0,900</td></tr>
+          <tr><td>DistilBERT head+tail</td><td class="num">0,915</td><td class="num">0,899</td><td class="num">0,903</td><td class="num">0,901</td></tr>
+          <tr><td>RoBERTa head</td><td class="num">0,924</td><td class="num">0,906</td><td class="num">0,921</td><td class="num">0,912</td></tr>
+          <tr><td>RoBERTa head+tail</td><td class="num">0,928</td><td class="num">0,912</td><td class="num">0,923</td><td class="num">0,917</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Pola validasi dan uji hampir sama: RoBERTa lebih tinggi dari DistilBERT, dan head+tail sedikit lebih baik di validasi. Namun pada uji, RoBERTa head justru unggul tipis. Selisih 0,5 poin ini berada dalam rentang variasi seed, jadi tidak layak dijadikan kesimpulan kuat.</p>
+
+    <h3 id="ch17-4">17.4 Ulasan panjang: subset 46</h3>
+    <p>Untuk melihat apakah strategi potong benar-benar berpengaruh, diambil subset ulasan yang lebih panjang dari 512 token. Hanya 46 ulasan uji yang masuk subset ini: 8 negatif dan 38 positif.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Kinerja pada 46 ulasan panjang</caption>
+        <thead><tr><th>Model</th><th class="num">F1</th><th class="num">ROC-AUC</th></tr></thead>
+        <tbody>
+          <tr><td>DistilBERT head</td><td class="num">0,883</td><td class="num">0,922</td></tr>
+          <tr><td>DistilBERT head+tail</td><td class="num">0,793</td><td class="num">0,954</td></tr>
+          <tr><td>RoBERTa head</td><td class="num">0,902</td><td class="num">0,976</td></tr>
+          <tr><td>RoBERTa head+tail</td><td class="num">0,866</td><td class="num">0,987</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Hasilnya bertentangan dengan intuisi. Pada ulasan panjang, head+tail <strong>menurunkan</strong> F1 DistilBERT (0,883 → 0,793) dan RoBERTa (0,902 → 0,866), tetapi <strong>menaikkan</strong> ROC-AUC. Artinya, head+tail membuat peringkat skor lebih baik, tetapi keputusan pada ambang 0,5 menjadi lebih buruk.</p>
+    <p>Penjelasan yang mungkin: membuang tengah ulasan menghilangkan bukti yang dibutuhkan untuk klasifikasi, sementara skor tetap bergerak ke arah yang benar. Dengan hanya 46 contoh, satu atau dua prediksi bisa menggeser F1 cukup jauh, jadi angka ini sebaiknya dibaca sebagai petunjuk, bukan bukti.</p>
+    <div class="callout note"><span class="co-label">Catatan</span><p>Subset 46 terlalu kecil untuk kesimpulan kuat. Interval kepercayaan F1 pada n = 46 sangat lebar. Hasil ini dilaporkan sebagai eksplorasi, bukan klaim utama.</p></div>
+
+    <h3 id="ch17-5">17.5 McNemar: apakah perbedaannya nyata?</h3>
+    <p>Model utama (RoBERTa fine-tuned, rata-rata tiga seed) memiliki akurasi 0,892 pada data uji. SiEBERT memiliki akurasi 0,917. Selisih 2,5 poin terlihat jelas, tetapi apakah cukup untuk menyimpulkan SiEBERT lebih baik?</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Tabel McNemar: model utama vs SiEBERT (n = 544)</caption>
+        <thead><tr><th></th><th>SiEBERT benar</th><th>SiEBERT salah</th></tr></thead>
+        <tbody>
+          <tr><th>Model utama benar</th><td class="num">477</td><td class="num">8</td></tr>
+          <tr><th>Model utama salah</th><td class="num">22</td><td class="num">37</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Ada 22 kasus di mana hanya SiEBERT benar, dan 8 kasus di mana hanya model utama benar. Uji McNemar menghasilkan statistik <strong>5,633</strong> dengan <strong>p = 0,0176</strong>. Karena p &lt; 0,05, perbedaan ini signifikan pada taraf 5%.</p>
+    <p>Tetapi signifikan bukan berarti besar. SiEBERT menang pada 22 kasus dan kalah pada 8; sebagian besar prediksi (477 benar dan 37 salah) sama. Kesimpulan yang tepat: SiEBERT sedikit lebih baik pada dataset ini, dengan bukti statistik yang cukup, bukan dominasi total.</p>
+    <div class="callout def"><span class="co-label">Cara membaca</span><p>McNemar hanya memakai sel <code>b</code> dan <code>c</code> — kasus yang prediksinya berbeda. Semakin tidak seimbang <code>b</code> dan <code>c</code>, semakin kecil kemungkinan perbedaan itu kebetulan.</p></div>
+
+    <h3 id="ch17-6">17.6 Ringkasan hasil</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pertanyaan</th><th>Jawaban dari data</th></tr></thead>
+        <tbody>
+          <tr><td>Apakah model belajar?</td><td>Ya: semua model mengalahkan baseline mayoritas 0,695.</td></tr>
+          <tr><td>Apakah fine-tuning perlu?</td><td>Tidak selalu: SiEBERT tanpa fine-tuning mencapai 0,917.</td></tr>
+          <tr><td>Apakah arsitektur lebih besar membantu?</td><td>Ya: RoBERTa &gt; DistilBERT pada strategi yang sama.</td></tr>
+          <tr><td>Apakah head+tail membantu?</td><td>Tidak konsisten; F1 turun, ROC-AUC naik pada subset panjang.</td></tr>
+          <tr><td>Apakah perbedaan signifikan?</td><td>Model utama vs SiEBERT: ya, p = 0,0176.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><span class="co-label">Inti</span><p>Model terbaik di tabel bukan otomatis model terbaik untuk dipakai. SiEBERT unggul tipis dan signifikan, tetapi keunggulannya datang dari pra-latihan berskala besar, bukan dari penyesuaian pada data <em>Oppenheimer</em>.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-18" data-part="Bagian III">
+  <div class="ch-head">
+    <div class="ch-num">Bab 18</div>
+    <h2 id="ch18">Analisis Kesalahan</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Proyek UAS</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Akurasi 0,892 berarti 59 dari 544 ulasan salah. Bab ini membuka 59 kesalahan itu, bukan untuk mencari model yang sempurna, tetapi untuk memahami di mana batasnya berada.</p>
+
+    <h3 id="ch18-1">18.1 Pola kesalahan</h3>
+    <div class="metrics">
+      <div class="metric"><div class="v">59</div><div class="k">prediksi salah</div></div>
+      <div class="metric"><div class="v">31</div><div class="k">negatif → positif</div></div>
+      <div class="metric"><div class="v">28</div><div class="k">positif → negatif</div></div>
+      <div class="metric"><div class="v">0,821</div><div class="k">F1 kelas negatif</div></div>
+      <div class="metric"><div class="v">0,922</div><div class="k">F1 kelas positif</div></div>
+    </div>
+    <p>Kesalahan paling banyak adalah negatif yang diprediksi positif: 31 kasus, dibanding 28 positif yang diprediksi negatif. F1 kelas negatif (0,821) jauh di bawah kelas positif (0,922), konsisten dengan jumlah data negatif yang lebih sedikit.</p>
+
+    <h3 id="ch18-2">18.2 Empat jenis kesalahan</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Kategori kesalahan yang ditemukan saat membaca sampel</caption>
+        <thead><tr><th>Jenis</th><th>Ciri</th><th>Contoh pola</th></tr></thead>
+        <tbody>
+          <tr><td>Campuran</td><td>Pujian dan kritik dalam satu ulasan</td><td>“Great acting, but the pacing is a mess.”</td></tr>
+          <tr><td>Sarkasme</td><td>Kata positif dipakai untuk mengkritik</td><td>“A masterpiece, if you like three hours of talking.”</td></tr>
+          <tr><td>Penilaian di akhir</td><td>Kesimpulan muncul setelah potongan 512 token</td><td>Ulasan panjang yang baru menyimpulkan di paragraf terakhir</td></tr>
+          <tr><td>Ambigu</td><td>Tidak ada polaritas jelas</td><td>“It is a film. It exists. I watched it.”</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="ch18-3">18.3 Mengapa negatif lebih sering salah</h3>
+    <p>Ada tiga alasan yang saling terkait.</p>
+    <p><strong>Pertama, data lebih sedikit.</strong> Hanya 1.107 negatif dari 3.624 ulasan. Meski class weight membantu, model tetap punya lebih sedikit contoh untuk mempelajari variasi cara mengekspresikan kritik.</p>
+    <p><strong>Kedua, kritik lebih beragam.</strong> Pujian sering memakai kata yang relatif seragam (“great”, “brilliant”, “masterpiece”), sedangkan kritik bisa berupa sarkasme, perbandingan, atau keluhan teknis yang sangat spesifik.</p>
+    <p><strong>Ketiga, ulasan campuran cenderung dilabeli positif.</strong> Jika sebagian besar isi positif dan hanya satu paragraf kritik, label keseluruhan sering positif. Model belajar bahwa kehadiran kata positif sudah cukup, sehingga kritik di akhir terabaikan.</p>
+    <div class="callout warn"><span class="co-label">Peringatan</span><p>Kesalahan negatif → positif lebih mahal dalam banyak aplikasi. Jika model dipakai untuk menyaring keluhan, melewatkan ulasan negatif berarti kehilangan sinyal yang paling penting.</p></div>
+
+    <h3 id="ch18-4">18.4 Keyakinan model pada kesalahan</h3>
+    <p>Sebagian kesalahan terjadi dengan probabilitas tinggi. Ini penting: model tidak “ragu” pada kasus sulit, ia justru yakin pada tafsir yang salah. Penyebabnya antara lain sarkasme dan kata kunci yang kuat tetapi menyesatkan.</p>
+    <p>Karena itu, ambang keputusan tidak boleh diasumsikan 0,5. Untuk aplikasi yang peka terhadap false negative, ambang bisa diturunkan agar lebih banyak ulasan dicurigai negatif, dengan konsekuensi lebih banyak false positive.</p>
+
+    <h3 id="ch18-5">18.5 Pelajaran dari kesalahan</h3>
+    <ul>
+      <li><strong>Label “keseluruhan” menyembunyikan nuansa.</strong> Analisis aspek akan lebih informatif daripada satu label biner.</li>
+      <li><strong>Panjang konteks tetap batas nyata.</strong> 8,9% ulasan terpotong, dan sebagian kesalahan berasal dari sana.</li>
+      <li><strong>Data minoritas butuh perhatian ekstra.</strong> Class weight membantu, tetapi tidak menggantikan data yang cukup.</li>
+      <li><strong>Angka agregat menyembunyikan pola.</strong> Dua model dengan akurasi sama bisa salah pada jenis ulasan yang sangat berbeda.</li>
+    </ul>
+    <div class="callout"><span class="co-label">Inti</span><p>Analisis kesalahan mengubah “model salah 59 kali” menjadi “model cenderung salah pada ulasan campuran, sarkastis, dan panjang”. Yang kedua jauh lebih berguna untuk perbaikan.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-19" data-part="Bagian III">
+  <div class="ch-head">
+    <div class="ch-num">Bab 19</div>
+    <h2 id="ch19">Kesimpulan dan Keterbatasan</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Proyek UAS</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Bab ini menjawab pertanyaan penelitian, lalu menyebut apa yang tidak bisa dijawab oleh proyek ini. Keduanya sama penting.</p>
+
+    <h3 id="ch19-1">19.1 Jawaban atas pertanyaan penelitian</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pertanyaan</th><th>Jawaban</th></tr></thead>
+        <tbody>
+          <tr><td>Seberapa baik Transformer kecil?</td><td>RoBERTa fine-tuned mencapai akurasi 0,908 dan F1 0,894; cukup baik untuk analisis eksploratif, belum untuk keputusan otomatis.</td></tr>
+          <tr><td>Apakah fine-tuning mengalahkan model siap pakai?</td><td>Tidak pada dataset ini: SiEBERT mencapai 0,917 tanpa fine-tuning.</td></tr>
+          <tr><td>Apakah head+tail membantu?</td><td>Tidak konsisten: F1 turun, ROC-AUC naik pada subset ulasan panjang.</td></tr>
+          <tr><td>Apakah perbedaan signifikan?</td><td>Model utama vs SiEBERT: ya, p = 0,0176, tetapi selisih praktis kecil.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="ch19-2">19.2 Tiga kesimpulan utama</h3>
+    <p><strong>Pertama, pra-latihan berskala besar sulit dikalahkan dengan data kecil.</strong> Dengan 2.536 ulasan latih, fine-tuning tidak cukup untuk melampaui model yang sudah melihat jauh lebih banyak teks sentimen. Ini bukan kegagalan metode, melainkan pelajaran tentang skala data.</p>
+    <p><strong>Kedua, arsitektur tetap matters, tetapi tidak sendirian.</strong> RoBERTa konsisten mengungguli DistilBERT, menunjukkan kapasitas model berperan. Namun selisihnya lebih kecil daripada selisih antara model siap pakai dan model fine-tuned.</p>
+    <p><strong>Ketiga, strategi potong bukan solusi ajaib.</strong> Head+tail terdengar lebih bijak karena menjaga awal dan akhir, tetapi data tidak mendukungnya secara konsisten. Konteks panjang membutuhkan arsitektur yang memang mendukungnya, bukan sekadar trik pemotongan.</p>
+
+    <h3 id="ch19-3">19.3 Keterbatasan</h3>
+    <ol class="steps">
+      <li><b>Ukuran data latih terbatas</b>2.536 ulasan terlalu sedikit untuk fine-tuning yang benar-benar mengalahkan model pra-latih besar.</li>
+      <li><b>Label biner menyederhanakan nuansa</b>Ulasan campuran dipaksa masuk satu kelas, menimbulkan noise yang tidak bisa dihilangkan model.</li>
+      <li><b>Truncation 512 token</b>8,9% ulasan terpotong; sebagian kesalahan berasal dari informasi yang hilang.</li>
+      <li><b>Subset ulasan panjang terlalu kecil</b>Hanya 46 contoh, sehingga kesimpulan tentang head+tail lemah secara statistik.</li>
+      <li><b>Satu domain, satu film</b>Hasil belum tentu berlaku untuk film lain, bahasa lain, atau platform ulasan lain.</li>
+      <li><b>Kalibrasi tidak diuji</b>ROC-AUC mengukur peringkat, bukan apakah probabilitas 0,8 benar-benar berarti 80%.</li>
+      <li><b>Bias data tidak diaudit</b>Tidak ada analisis apakah model bekerja berbeda untuk kelompok penonton tertentu.</li>
+    </ol>
+
+    <h3 id="ch19-4">19.4 Implikasi etis</h3>
+    <p>Model sentimen bisa dipakai untuk merangkum opini publik, tetapi juga untuk memantau atau memanipulasi. Tiga hal perlu dijaga:</p>
+    <ul>
+      <li><strong>Transparansi.</strong> Pengguna berhak tahu bahwa ringkasan dibuat mesin, bukan editor manusia.</li>
+      <li><strong>Kesadaran batas.</strong> Akurasi 0,9 berarti satu dari sepuluh ulasan salah. Pada skala besar, itu bukan angka kecil.</li>
+      <li><strong>Keadilan.</strong> Jika data tidak mewakili semua kelompok, kesalahan akan menumpuk pada kelompok yang kurang terwakili.</li>
+    </ul>
+    <div class="callout note"><span class="co-label">Catatan</span><p>Keterbatasan bukan daftar permintaan maaf. Ia peta jalan untuk pekerjaan berikutnya: data lebih banyak, label lebih halus, konteks lebih panjang, dan audit bias yang sistematis.</p></div>
+    <div class="callout"><span class="co-label">Inti</span><p>Proyek ini menunjukkan bahwa model sederhana bisa sangat berguna, dan model canggih belum tentu unggul. Yang menentukan adalah kecocokan antara data, tugas, dan cara evaluasi.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch-20" data-part="Bagian III">
+  <div class="ch-head">
+    <div class="ch-num">Bab 20</div>
+    <h2 id="ch20">Kontribusi dan Reprodusibilitas</h2>
+    <div class="ch-meta"><span data-readtime></span><span>Penutup</span></div>
+  </div>
+  <div class="prose">
+    <p class="lead">Ebook yang baik bisa diuji ulang. Bab ini mencatat siapa mengerjakan apa, berkas apa yang dibutuhkan, dan langkah apa yang harus dijalankan untuk mendapatkan angka yang sama.</p>
+
+    <h3 id="ch20-1">20.1 Pembagian kontribusi</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Bagian</th><th>Kontribusi</th></tr></thead>
+        <tbody>
+          <tr><td>Pengumpulan data</td><td>Menyusun dan membersihkan ulasan, memeriksa duplikat</td></tr>
+          <tr><td>EDA</td><td>Menghitung distribusi kelas, panjang token, dan sampel kualitas</td></tr>
+          <tr><td>Baseline</td><td>Mayoritas, TF-IDF + LogReg, TF-IDF + SVM</td></tr>
+          <tr><td>Model siap pakai</td><td>Evaluasi DistilBERT-SST-2 dan SiEBERT</td></tr>
+          <tr><td>Fine-tuning</td><td>Konfigurasi, pelatihan 12 run, pemilihan checkpoint</td></tr>
+          <tr><td>Evaluasi</td><td>Metrik, McNemar, subset ulasan panjang</td></tr>
+          <tr><td>Analisis kesalahan</td><td>Membaca 59 prediksi salah dan mengelompokkan pola</td></tr>
+          <tr><td>Narasi</td><td>Penulisan laporan dan ebook ini</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="ch20-2">20.2 Langkah menjalankan ulang</h3>
+    <ol class="steps">
+      <li><b>Siapkan lingkungan</b>Python 3.13, PyTorch 2.11, Transformers 4.48.3, scikit-learn 1.6.1. GPU disarankan; Tesla T4 cukup.</li>
+      <li><b>Muat data</b>Baca berkas ulasan, buang teks kosong, bersihkan label, lalu split stratified 70/15/15 dengan seed 42.</li>
+      <li><b>Jalankan baseline</b>TF-IDF dengan <code>max_features</code> yang sama untuk LogReg dan SVM.</li>
+      <li><b>Evaluasi model siap pakai</b>DistilBERT-SST-2 dan SiEBERT tanpa fine-tuning, ambang 0,5.</li>
+      <li><b>Fine-tuning</b>Empat konfigurasi × tiga seed. Pilih checkpoint dengan F1 validasi tertinggi.</li>
+      <li><b>Uji dan uji statistik</b>Hitung lima metrik pada data uji, lalu McNemar terhadap SiEBERT.</li>
+    </ol>
+    <div class="callout warn"><span class="co-label">Peringatan</span><p>Jangan menjalankan ulang eksperimen sambil mengintip data uji. Semua keputusan hyperparameter harus selesai sebelum data uji disentuh.</p></div>
+
+    <h3 id="ch20-3">20.3 Yang bisa diperbaiki berikutnya</h3>
+    <ul>
+      <li><strong>Data lebih banyak.</strong> Menambah ulasan negatif dan ulasan campuran akan membantu kelas minoritas.</li>
+      <li><strong>Konteks lebih panjang.</strong> Model seperti Longformer atau BigBird bisa menangani 4.096 token tanpa trik potong.</li>
+      <li><strong>Label lebih halus.</strong> Skala 1–5 atau analisis aspek akan lebih informatif daripada biner.</li>
+      <li><strong>Kalibrasi.</strong> Temperature scaling atau isotonic regression agar probabilitas bisa ditafsirkan.</li>
+      <li><strong>Ensemble.</strong> Menggabungkan SiEBERT dan RoBERTa mungkin menutup sebagian kesalahan masing-masing.</li>
+      <li><strong>Audit bias.</strong> Memeriksa performa per kelompok ulasan dan per panjang teks.</li>
+    </ul>
+
+    <h3 id="ch20-4">20.4 Penutup</h3>
+    <p>Proyek ini dimulai dari pertanyaan sederhana: bisakah mesin membedakan pujian dari kritik? Jawabannya: sering bisa, tetapi tidak selalu, dan tidak dengan alasan yang selalu bisa dijelaskan. Di situlah pekerjaan NLP yang jujur dimulai — bukan ketika model mencapai akurasi tertinggi, tetapi ketika kita tahu persis kapan dan mengapa ia gagal.</p>
+    <div class="callout"><span class="co-label">Inti</span><p>Reprodusibilitas adalah bentuk kerendahan hati. Ia mengakui bahwa hasil hanya berarti jika orang lain bisa mengulanginya dan mendapatkan angka yang serupa.</p></div>
+  </div>
+</section>
+
+
+<section id="glosarium" data-part="Belakang">
+  <div class="ch-head">
+    <div class="ch-num">Glosarium</div>
+    <h2 id="glosarium-h">Istilah yang dipakai di ebook ini</h2>
+    <div class="ch-meta"><span>60+ istilah</span></div>
+  </div>
+  <div class="prose">
+    <p>Istilah disusun alfabetis. Yang bertanda <em>miring</em> adalah istilah Inggris yang tetap dipakai karena lebih sering muncul dalam praktik.</p>
+    <dl class="glossary">
+      <dt>Accuracy</dt><dd>Proporsi prediksi yang benar dari seluruh prediksi. Menipu pada data timpang.</dd>
+      <dt>Attention</dt><dd>Mekanisme yang memberi bobot berbeda pada setiap posisi masukan berdasarkan kecocokan query dan key.</dd>
+      <dt>Attention mask</dt><dd>Penanda mana token asli dan mana padding, agar padding tidak ikut dihitung.</dd>
+      <dt>Autograd</dt><dd>Mesin PyTorch yang membangun graf komputasi dan menghitung gradien otomatis.</dd>
+      <dt>Bag of Words (BoW)</dt><dd>Representasi dokumen sebagai hitungan kemunculan kata, tanpa urutan.</dd>
+      <dt>Baseline</dt><dd>Pembanding sederhana yang harus dikalahkan model sebelum hasilnya dianggap berarti.</dd>
+      <dt>Batch</dt><dd>Sekelompok contoh yang diproses bersama dalam satu langkah pelatihan.</dd>
+      <dt>Bidirectional</dt><dd>Membaca urutan dari dua arah, maju dan mundur, lalu menggabungkan hasilnya.</dd>
+      <dt>Causal mask</dt><dd>Mask yang mencegah posisi ke-i melihat posisi setelah i pada decoder autoregresif.</dd>
+      <dt>Cell state</dt><dd>Jalur memori jangka panjang pada LSTM, diperbarui dengan penjumlahan.</dd>
+      <dt>Checkpoint</dt><dd>Salinan bobot model pada epoch tertentu, dipilih berdasarkan kinerja validasi.</dd>
+      <dt>Class weight</dt><dd>Bobot tambahan pada kelas tertentu agar kesalahannya lebih “mahal” saat pelatihan.</dd>
+      <dt>Classification report</dt><dd>Ringkasan precision, recall, F1, dan support per kelas.</dd>
+      <dt>[CLS]</dt><dd>Token khusus pada BERT yang representasinya dipakai untuk klasifikasi.</dd>
+      <dt>Confusion matrix</dt><dd>Tabel yang menunjukkan jumlah prediksi benar dan salah per kelas.</dd>
+      <dt>Cross-attention</dt><dd>Attention dengan query dari decoder dan key/value dari encoder.</dd>
+      <dt>Cross-entropy</dt><dd>Fungsi loss untuk klasifikasi yang mengukur selisih distribusi prediksi dan label.</dd>
+      <dt>Data leakage</dt><dd>Informasi dari data uji atau masa depan yang tanpa sengaja masuk ke pelatihan.</dd>
+      <dt>Decoder</dt><dd>Bagian model yang menghasilkan keluaran, sering secara autoregresif.</dd>
+      <dt>Dependency parsing</dt><dd>Analisis hubungan kepala–dependent antarkata dalam kalimat.</dd>
+      <dt>DistilBERT</dt><dd>Versi ringkas BERT dengan sekitar 40% parameter lebih sedikit, dilatih dengan distilasi.</dd>
+      <dt>Dropout</dt><dd>Teknik regularisasi yang mematikan sebagian neuron secara acak saat pelatihan.</dd>
+      <dt>Embedding</dt><dd>Vektor padat yang mewakili token, dipelajari dari data.</dd>
+      <dt>Encoder</dt><dd>Bagian model yang mengubah masukan menjadi representasi kontekstual.</dd>
+      <dt>Epoch</dt><dd>Satu putaran penuh melalui seluruh data latih.</dd>
+      <dt>F1</dt><dd>Rata-rata harmonik precision dan recall.</dd>
+      <dt>F1 makro</dt><dd>F1 yang dihitung per kelas lalu dirata-ratakan tanpa mempertimbangkan jumlah contoh.</dd>
+      <dt>False negative</dt><dd>Kasus positif yang diprediksi negatif.</dd>
+      <dt>False positive</dt><dd>Kasus negatif yang diprediksi positif.</dd>
+      <dt>Feed-forward network (FFN)</dt><dd>Jaringan dua lapis di dalam blok Transformer yang mengolah setiap token terpisah.</dd>
+      <dt>Fine-tuning</dt><dd>Melanjutkan pelatihan model pra-latih pada data tugas tertentu.</dd>
+      <dt>Forget gate</dt><dd>Gerbang LSTM yang menentukan informasi lama mana yang dipertahankan.</dd>
+      <dt>Gradient</dt><dd>Turunan loss terhadap parameter; arah dan besar perubahan yang seharusnya dilakukan.</dd>
+      <dt>Gradient accumulation</dt><dd>Menjumlahkan gradien beberapa batch kecil sebelum memperbarui bobot.</dd>
+      <dt>Gradient clipping</dt><dd>Membatasi norma gradien agar tidak meledak.</dd>
+      <dt>GRU</dt><dd>Gated Recurrent Unit; RNN dengan gerbang reset dan update, lebih ringkas dari LSTM.</dd>
+      <dt>Head+tail</dt><dd>Strategi memotong teks dengan mengambil awal dan akhir, membuang tengah.</dd>
+      <dt>Hidden state</dt><dd>Vektor yang membawa ringkasan konteks pada langkah waktu tertentu.</dd>
+      <dt>Inference</dt><dd>Menjalankan model terlatih untuk menghasilkan prediksi, tanpa memperbarui bobot.</dd>
+      <dt>Intersection over Union (IoU)</dt><dd>Ukuran tumpang tindih dua rentang; dipakai pada tugas ekstraksi rentang.</dd>
+      <dt>LayerNorm</dt><dd>Normalisasi per token yang menstabilkan distribusi nilai antar lapisan.</dd>
+      <dt>Learning rate</dt><dd>Ukuran langkah pembaruan bobot setiap iterasi.</dd>
+      <dt>Logit</dt><dd>Skor mentah sebelum softmax atau sigmoid.</dd>
+      <dt>LSTM</dt><dd>Long Short-Term Memory; RNN dengan cell state dan tiga gerbang.</dd>
+      <dt>Masked language modeling</dt><dd>Tugas pra-latihan menebak token yang disembunyikan, dipakai BERT dan RoBERTa.</dd>
+      <dt>McNemar</dt><dd>Uji statistik untuk membandingkan dua model pada data uji yang sama.</dd>
+      <dt>Multi-head attention</dt><dd>Beberapa attention paralel dengan proyeksi berbeda, lalu digabung.</dd>
+      <dt>Negative sampling</dt><dd>Melatih embedding dengan membedakan pasangan cocok dari beberapa pasangan acak.</dd>
+      <dt>NER</dt><dd>Named Entity Recognition; mengenali nama orang, tempat, organisasi, dan sejenisnya.</dd>
+      <dt>One-hot</dt><dd>Representasi vektor dengan satu angka satu dan sisanya nol.</dd>
+      <dt>Overfitting</dt><dd>Model terlalu menyesuaikan diri pada data latih sehingga buruk pada data baru.</dd>
+      <dt>Padding</dt><dd>Menambahkan token khusus agar semua contoh dalam batch berukuran sama.</dd>
+      <dt>Perplexity</dt><dd>Ukuran seberapa terkejut model bahasa terhadap kata berikutnya; makin rendah makin baik.</dd>
+      <dt>Pipeline</dt><dd>Rangkaian langkah praproses, model, dan pascaproses yang dijalankan berurutan.</dd>
+      <dt>Positional encoding</dt><dd>Informasi posisi yang ditambahkan agar Transformer tahu urutan token.</dd>
+      <dt>Precision</dt><dd>Dari yang diprediksi positif, berapa proporsi yang benar-benar positif.</dd>
+      <dt>Pretraining</dt><dd>Pelatihan awal pada data besar dan tugas umum sebelum fine-tuning.</dd>
+      <dt>PROPN</dt><dd>Tag POS untuk nama diri (proper noun).</dd>
+      <dt>Query, Key, Value</dt><dd>Tiga proyeksi yang dipakai menghitung attention.</dd>
+      <dt>Recall</dt><dd>Dari yang benar-benar positif, berapa proporsi yang berhasil ditangkap.</dd>
+      <dt>Residual connection</dt><dd>Menambahkan masukan ke keluaran suatu lapisan agar gradien mudah mengalir.</dd>
+      <dt>ROC-AUC</dt><dd>Luas di bawah kurva ROC; mengukur kemampuan model memeringkat positif di atas negatif.</dd>
+      <dt>RoBERTa</dt><dd>Versi BERT yang dilatih lebih lama dengan strategi masking dinamis.</dd>
+      <dt>Seed</dt><dd>Angka yang mengatur keacakan agar eksperimen bisa diulang.</dd>
+      <dt>Self-attention</dt><dd>Attention di mana query, key, dan value berasal dari urutan yang sama.</dd>
+      <dt>Seq2seq</dt><dd>Arsitektur encoder–decoder untuk tugas seperti penerjemahan dan ringkasan.</dd>
+      <dt>SiEBERT</dt><dd>Model sentimen berbasis RoBERTa yang dilatih pada data sentimen beragam.</dd>
+      <dt>Sigmoid</dt><dd>Fungsi yang memetakan angka ke rentang 0–1, dipakai pada gerbang dan probabilitas biner.</dd>
+      <dt>Softmax</dt><dd>Fungsi yang mengubah skor menjadi distribusi probabilitas berjumlah satu.</dd>
+      <dt>Stopword</dt><dd>Kata fungsi yang sering dibuang dalam praproses, seperti “dan”, “the”, “is”.</dd>
+      <dt>Stratified split</dt><dd>Pembagian data yang menjaga proporsi kelas di setiap split.</dd>
+      <dt>Subword tokenization</dt><dd>Memecah kata menjadi potongan lebih kecil, misalnya WordPiece atau BPE.</dd>
+      <dt>Support</dt><dd>Jumlah contoh aktual suatu kelas dalam data evaluasi.</dd>
+      <dt>Tensor</dt><dd>Array multidimensi yang menjadi satuan data di PyTorch.</dd>
+      <dt>TF-IDF</dt><dd>Bobot kata yang menyeimbangkan frekuensi lokal dan kelangkaan global.</dd>
+      <dt>Token</dt><dd>Satuan teks yang diproses model, bisa kata, subkata, atau tanda baca.</dd>
+      <dt>Tokenisasi</dt><dd>Proses memecah teks menjadi token.</dd>
+      <dt>Transformer</dt><dd>Arsitektur berbasis attention tanpa rekurensi, menjadi dasar BERT, GPT, dan RoBERTa.</dd>
+      <dt>Truncation</dt><dd>Memotong teks yang melebihi panjang maksimum model.</dd>
+      <dt>True negative</dt><dd>Kasus negatif yang diprediksi negatif.</dd>
+      <dt>True positive</dt><dd>Kasus positif yang diprediksi positif.</dd>
+      <dt>Underfitting</dt><dd>Model terlalu sederhana atau kurang dilatih sehingga buruk bahkan pada data latih.</dd>
+      <dt>Vanishing gradient</dt><dd>Gradien yang menyusut hingga hampir nol pada urutan panjang.</dd>
+      <dt>Vocabulary</dt><dd>Kumpulan token yang dikenal model atau tokenizer.</dd>
+      <dt>Warmup</dt><dd>Menaikkan learning rate secara bertahap di awal pelatihan.</dd>
+      <dt>Weight decay</dt><dd>Regularisasi yang mendorong bobot tetap kecil.</dd>
+      <dt>WordPiece</dt><dd>Algoritma subword tokenization yang dipakai BERT dan DistilBERT.</dd>
+      <dt>Zero-shot</dt><dd>Menggunakan model pada tugas atau label yang tidak pernah dilihat saat pelatihan.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="pustaka" data-part="Belakang">
+  <div class="ch-head">
+    <div class="ch-num">Daftar Pustaka</div>
+    <h2 id="pustaka-h">Sumber dan bacaan lanjutan</h2>
+  </div>
+  <div class="prose">
+    <p>Daftar ini memuat sumber utama yang membentuk materi, ditambah bacaan yang berguna untuk memperdalam setiap bagian.</p>
+    <h3>Buku dan artikel kunci</h3>
+    <ul>
+      <li>Jurafsky, D., &amp; Martin, J. H. <em>Speech and Language Processing</em> (edisi ke-3, draf). Bab tentang embedding, RNN, dan Transformer.</li>
+      <li>Eisenstein, J. <em>Introduction to Natural Language Processing</em>. MIT Press.</li>
+      <li>Goldberg, Y. <em>Neural Network Methods for Natural Language Processing</em>. Morgan &amp; Claypool.</li>
+      <li>Vaswani, A., et al. (2017). “Attention Is All You Need.” <em>NeurIPS</em>.</li>
+      <li>Devlin, J., et al. (2019). “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.” <em>NAACL</em>.</li>
+      <li>Liu, Y., et al. (2019). “RoBERTa: A Robustly Optimized BERT Pretraining Approach.” arXiv:1907.11692.</li>
+      <li>Sanh, V., et al. (2019). “DistilBERT, a distilled version of BERT.” arXiv:1910.01108.</li>
+      <li>Hochreiter, S., &amp; Schmidhuber, J. (1997). “Long Short-Term Memory.” <em>Neural Computation</em>.</li>
+      <li>Cho, K., et al. (2014). “Learning Phrase Representations using RNN Encoder–Decoder.” <em>EMNLP</em>.</li>
+      <li>Mikolov, T., et al. (2013). “Distributed Representations of Words and Phrases.” <em>NeurIPS</em>.</li>
+      <li>Pennington, J., Socher, R., &amp; Manning, C. (2014). “GloVe: Global Vectors for Word Representation.” <em>EMNLP</em>.</li>
+      <li>McNemar, Q. (1947). “Note on the sampling error of the difference between correlated proportions.” <em>Psychometrika</em>.</li>
+    </ul>
+    <h3>Dokumentasi dan perkakas</h3>
+    <ul>
+      <li>Hugging Face. <em>Transformers Documentation</em> — panduan <code>pipeline</code>, <code>Trainer</code>, dan tokenizer.</li>
+      <li>spaCy. <em>Usage and Models Documentation</em> — tokenisasi, POS, NER, dependency parsing.</li>
+      <li>PyTorch. <em>Autograd and Neural Network Modules</em>.</li>
+      <li>scikit-learn. <em>Model Evaluation and Metrics</em>.</li>
+      <li>NLTK. <em>Natural Language Toolkit</em> — stopword dan utilitas teks.</li>
+    </ul>
+    <div class="callout note"><span class="co-label">Catatan</span><p>Semua angka di ebook ini berasal dari eksekusi notebook proyek. Versi library tercantum di Bab 16 agar hasil bisa direproduksi.</p></div>
+  </div>
+</section>
+
+<section id="lampiran" data-part="Belakang">
+  <div class="ch-head">
+    <div class="ch-num">Lampiran</div>
+    <h2 id="lampiran-h">Tanya Jawab</h2>
+  </div>
+  <div class="prose">
+    <p>Pertanyaan yang paling sering muncul saat membaca ulang materi, disusun dari yang paling dasar.</p>
+
+    <h3>A. Dasar-dasar</h3>
+    <p><strong>Kenapa teks harus diubah jadi angka?</strong><br>Karena operasi matematis hanya bekerja pada angka. Tokenisasi dan embedding adalah jembatan dari simbol ke vektor.</p>
+    <p><strong>Apa beda token, kata, dan subkata?</strong><br>Kata adalah satuan bahasa. Token adalah satuan yang diproses model. Satu kata bisa menjadi beberapa token, misalnya “outcasted” → <code>out</code>, <code>##cast</code>, <code>##ed</code>.</p>
+    <p><strong>Apa beda embedding dan one-hot?</strong><br>One-hot panjang dan jarang; setiap kata berjarak sama dari kata lain. Embedding pendek dan padat; jaraknya mencerminkan kemiripan penggunaan.</p>
+    <p><strong>Apakah embedding tahu arti kata?</strong><br>Tidak dalam arti kamus. Ia menangkap pola distribusi dari korpus. Ganti korpus, berubah pula “makna” yang terbentuk.</p>
+
+    <h3>B. RNN, LSTM, dan GRU</h3>
+    <p><strong>Kenapa rata-rata embedding tidak cukup?</strong><br>Karena penjumlahan bersifat komutatif. “Anjing menggigit orang” dan “orang menggigit anjing” menghasilkan vektor yang sama.</p>
+    <p><strong>Apa masalah RNN biasa?</strong><br>Gradien menyusut atau meledak pada urutan panjang, dan prosesnya tidak bisa diparalelkan.</p>
+    <p><strong>Apa yang membuat LSTM lebih tahan?</strong><br>Cell state diperbarui dengan penjumlahan, bukan perkalian berulang, sehingga gradien lebih mudah mengalir. Gerbang mengatur informasi mana yang disimpan.</p>
+    <p><strong>Apakah LSTM selalu lebih baik dari RNN?</strong><br>Tidak. Pada tugas sederhana, RNN lebih cepat dan sama akurat. LSTM berguna ketika ketergantungan jangka panjang benar-benar dibutuhkan.</p>
+    <p><strong>Apa beda GRU dan LSTM?</strong><br>GRU punya dua gerbang dan satu state; LSTM punya tiga gerbang dan dua state. GRU lebih ringkas, hasilnya sering mirip.</p>
+
+    <h3>C. Transformer</h3>
+    <p><strong>Kenapa Transformer butuh positional encoding?</strong><br>Karena self-attention tidak punya urutan bawaan. Tanpa informasi posisi, kalimat dengan kata sama tetapi urutan berbeda terlihat identik.</p>
+    <p><strong>Apa fungsi penskalaan √d_k?</strong><br>Menjaga dot product tidak terlalu besar agar softmax tidak jenuh dan gradien tidak hilang.</p>
+    <p><strong>Apa beda encoder dan decoder?</strong><br>Encoder melihat seluruh masukan; decoder hanya boleh melihat posisi sebelumnya (causal mask) dan bisa melakukan cross-attention ke encoder.</p>
+    <p><strong>Apa itu multi-head attention?</strong><br>Beberapa attention paralel dengan proyeksi berbeda, sehingga model bisa menangkap beberapa jenis hubungan sekaligus.</p>
+    <p><strong>Kenapa ada residual dan LayerNorm?</strong><br>Residual menjaga aliran gradien; LayerNorm menstabilkan distribusi nilai antar lapisan.</p>
+
+    <h3>D. Pelatihan dan evaluasi</h3>
+    <p><strong>Kenapa harus <code>zero_grad()</code>?</strong><br>Karena PyTorch menjumlahkan gradien ke <code>.grad</code>. Tanpa reset, gradien dari langkah sebelumnya menumpuk.</p>
+    <p><strong>Apa beda <code>backward()</code> dan <code>step()</code>?</strong><br><code>backward()</code> menghitung gradien; <code>step()</code> memperbarui bobot berdasarkan gradien itu.</p>
+    <p><strong>Kenapa akurasi bisa menipu?</strong><br>Pada data timpang, model yang selalu menebak kelas mayoritas sudah mendapat akurasi tinggi. F1 makro dan recall per kelas lebih informatif.</p>
+    <p><strong>Kapan memakai precision, kapan recall?</strong><br>Precision saat false positive mahal; recall saat false negative mahal. Untuk penyaringan keluhan, recall negatif lebih penting.</p>
+    <p><strong>Apa itu data leakage?</strong><br>Informasi dari data uji masuk ke pelatihan atau pemilihan model, sehingga skor uji terlihat lebih bagus dari seharusnya.</p>
+    <p><strong>Kenapa perlu beberapa seed?</strong><br>Karena pelatihan bersifat acak. Satu angka tanpa variasi sulit ditafsirkan; selisih kecil bisa berasal dari kebetulan.</p>
+
+    <h3>E. Proyek Oppenheimer</h3>
+    <p><strong>Kenapa memilih klasifikasi biner?</strong><br>Karena pertanyaan awalnya sederhana dan data label tersedia dalam bentuk polaritas. Analisis aspek bisa menjadi langkah berikutnya.</p>
+    <p><strong>Kenapa SiEBERT menang tanpa fine-tuning?</strong><br>Karena ia sudah dilatih pada data sentimen yang jauh lebih besar dan beragam. Dengan 2.536 ulasan latih, fine-tuning belum cukup mengejar.</p>
+    <p><strong>Kenapa head+tail tidak selalu lebih baik?</strong><br>Karena membuang tengah ulasan menghilangkan bukti. Pada 46 ulasan panjang, F1 turun meski ROC-AUC naik.</p>
+    <p><strong>Apa arti p = 0,0176?</strong><br>Jika kedua model sebenarnya sama baik, peluang melihat ketidakseimbangan sebesar itu sekitar 1,76%. Karena di bawah 5%, perbedaan dianggap signifikan.</p>
+    <p><strong>Apakah model ini siap dipakai produksi?</strong><br>Belum. Akurasi sekitar 0,9 berarti satu dari sepuluh ulasan salah, dan kalibrasi belum diuji. Untuk keputusan berisiko tinggi, perlu pengawasan manusia.</p>
+
+    <h3>F. Pertanyaan “kenapa” yang lebih dalam</h3>
+    <p><strong>Kenapa model bisa yakin pada jawaban salah?</strong><br>Karena softmax selalu menghasilkan distribusi, bahkan ketika masukan tidak informatif. Keyakinan adalah fungsi dari logit, bukan dari kebenaran.</p>
+    <p><strong>Kenapa baseline penting?</strong><br>Karena tanpa baseline, angka tinggi tidak punya makna. Baseline mengubah “0,86” menjadi “0,86 dibanding 0,695”.</p>
+    <p><strong>Kenapa laporan harus menyebut keterbatasan?</strong><br>Karena pembaca perlu tahu pada kondisi apa hasil tidak berlaku. Keterbatasan adalah bagian dari hasil, bukan lampiran opsional.</p>
+    <p><strong>Apa satu hal yang paling sering dilupakan pemula?</strong><br>Membaca keluaran. Kode yang berjalan tanpa error sering dianggap selesai, padahal bisa menghasilkan label yang salah total.</p>
+  </div>
+</section>
+
+<div class="site-foot">
+  <span>© 2026 Fikky Firdaus · Ebook NLP AKK1935</span>
+</div>
+</div>
+</main>
+</div>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Cari di ebook">
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Cari bab, istilah, atau angka… (Esc untuk tutup)" autocomplete="off">
+    <div class="search-results" id="searchResults" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const root=document.documentElement, $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  /* theme */
+  const savedTheme=store.get('nlp-theme');
+  if(savedTheme){root.dataset.theme=savedTheme}
+  else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){root.dataset.theme='dark'}
+  $('#themeBtn').addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;store.set('nlp-theme',t)});
+  /* font */
+  const sizes=['','font-lg','font-xl'];let si=Number(store.get('nlp-font')||0);
+  if(sizes[si])document.body.classList.add(sizes[si]);
+  $('#fontBtn').addEventListener('click',()=>{document.body.classList.remove('font-lg','font-xl');si=(si+1)%sizes.length;if(sizes[si])document.body.classList.add(sizes[si]);store.set('nlp-font',si)});
+  /* print */
+  const doPrint=()=>window.print();
+  $('#printBtn').addEventListener('click',doPrint);$('#heroPrint').addEventListener('click',doPrint);
+  /* mobile sidebar */
+  const side=$('#sidebar'),menu=$('#menuBtn');
+  const closeSide=()=>{side.classList.remove('open');menu.setAttribute('aria-expanded','false')};
+  menu.addEventListener('click',()=>{const open=side.classList.toggle('open');menu.setAttribute('aria-expanded',open)});
+  $$('#nav a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<861)closeSide()}));
+  document.addEventListener('click',e=>{if(innerWidth<861&&side.classList.contains('open')&&!side.contains(e.target)&&!menu.contains(e.target))closeSide()});
+  /* anchors on headings */
+  $$('section h2[id],section h3[id]').forEach(h=>{const a=document.createElement('a');a.className='anchor';a.href='#'+h.id;a.textContent='¶';a.setAttribute('aria-label','Tautan ke bagian ini');h.appendChild(a)});
+  /* reading time */
+  $$('section.chapter').forEach(sec=>{const el=sec.querySelector('[data-readtime]');if(!el)return;const w=sec.innerText.trim().split(/\s+/).length;el.textContent=Math.max(1,Math.round(w/200))+' menit baca'});
+  /* copy code */
+  $$('.codeblock').forEach(b=>{const btn=b.querySelector('.copy');if(!btn)return;btn.addEventListener('click',async()=>{const code=b.querySelector('pre').innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Tersalin';setTimeout(()=>btn.textContent='Salin',1400)}catch(e){btn.textContent='Gagal'}})});
+  /* progress + topbar title */
+  const prog=$('#progress'),pctBar=$('#pctBar'),pctText=$('#pctText'),tbNow=$('#tbNow');
+  function onScroll(){
+    const h=document.documentElement.scrollHeight-innerHeight;
+    const p=h>0?Math.min(100,Math.max(0,scrollY/h*100)):0;
+    prog.style.width=p+'%';pctBar.style.width=p+'%';pctText.textContent=Math.round(p)+'%';
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+  /* scrollspy */
+  const navLinks=new Map($$('#nav a').map(a=>[a.getAttribute('href').slice(1),a]));
+  const secs=$$('main section[id]');
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;navLinks.forEach(a=>a.classList.remove('active'));const a=navLinks.get(id);if(a)a.classList.add('active');const h=e.target.querySelector('h1,h2');if(h)tbNow.textContent=h.textContent.replace('¶','').trim()})},{rootMargin:'-15% 0px -70% 0px',threshold:0});
+  secs.forEach(s=>io.observe(s));
+  /* search */
+  const search=$('#search'),input=$('#searchInput'),results=$('#searchResults');
+  const index=secs.map(s=>{const h=s.querySelector('h1,h2');const part=s.dataset.part||'';return{id:s.id,title:h?h.textContent.replace('¶','').trim():s.id,part,text:s.innerText.toLowerCase()}}).filter(x=>x.title);
+  function openSearch(){search.classList.add('open');input.value='';render('');setTimeout(()=>input.focus(),30)}
+  function closeSearch(){search.classList.remove('open')}
+  function render(q){
+    const term=q.trim().toLowerCase();
+    const hits=term?index.filter(x=>x.text.includes(term)||x.title.toLowerCase().includes(term)).slice(0,8):index.slice(0,8);
+    if(!hits.length){results.innerHTML='<div class="search-empty">Tidak ditemukan. Coba kata lain seperti “attention”, “F1”, atau “sentimen”.</div>';return}
+    results.innerHTML=hits.map(x=>{let snip='';const i=x.text.indexOf(term);if(term&&i>-1){snip=x.text.slice(Math.max(0,i-60),i+110).replace(/\s+/g,' ')}return '<a href="#'+x.id+'"><div class="sr-part">'+(x.part||'Ebook')+'</div><div class="sr-title">'+x.title+'</div>'+(snip?'<div class="sr-snip">…'+snip+'…</div>':'')+'</a>'}).join('');
+    $$('a',results).forEach(a=>a.addEventListener('click',()=>{closeSearch()}));
+  }
+  $('#searchBtn').addEventListener('click',openSearch);
+  input.addEventListener('input',e=>render(e.target.value));
+  search.addEventListener('click',e=>{if(e.target===search)closeSearch()});
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}
+    if(e.key==='Escape')closeSearch();
+    if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openSearch()}
+    if(e.key.toLowerCase()==='t'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;store.set('nlp-theme',t)}
+  });
+})();
+</script>
 </body>
 </html>
